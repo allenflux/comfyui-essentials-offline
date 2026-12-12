@@ -1,0 +1,7295 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "ApplyCLIPSeg+",
+      "name": "🔧 Apply CLIPSeg",
+      "category": "essentials/segmentation",
+      "schema": {
+        "input": {
+          "required": {
+            "clip_seg": [
+              "CLIP_SEG"
+            ],
+            "image": [
+              "IMAGE"
+            ],
+            "prompt": [
+              "STRING",
+              {
+                "multiline": false,
+                "default": ""
+              }
+            ],
+            "threshold": [
+              "FLOAT",
+              {
+                "default": 0.4,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05
+              }
+            ],
+            "smooth": [
+              "INT",
+              {
+                "default": 9,
+                "min": 0,
+                "max": 32,
+                "step": 1
+              }
+            ],
+            "dilate": [
+              "INT",
+              {
+                "default": 0,
+                "min": -32,
+                "max": 32,
+                "step": 1
+              }
+            ],
+            "blur": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 64,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "clip_seg",
+            "image",
+            "prompt",
+            "threshold",
+            "smooth",
+            "dilate",
+            "blur"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "ApplyCLIPSeg+",
+        "display_name": "🔧 Apply CLIPSeg",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/segmentation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "BatchCount+",
+      "name": "🔧 Batch Count",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "batch": [
+              "*",
+              {}
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "batch"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "INT"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "INT"
+        ],
+        "name": "BatchCount+",
+        "display_name": "🔧 Batch Count",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "CLIPTextEncodeSDXL+",
+      "name": "🔧 SDXL CLIPTextEncode",
+      "category": "essentials/conditioning",
+      "schema": {
+        "input": {
+          "required": {
+            "width": [
+              "INT",
+              {
+                "default": 1024.0,
+                "min": 0,
+                "max": 16384
+              }
+            ],
+            "height": [
+              "INT",
+              {
+                "default": 1024.0,
+                "min": 0,
+                "max": 16384
+              }
+            ],
+            "size_cond_factor": [
+              "INT",
+              {
+                "default": 4,
+                "min": 1,
+                "max": 16
+              }
+            ],
+            "text": [
+              "STRING",
+              {
+                "multiline": true,
+                "dynamicPrompts": true,
+                "default": ""
+              }
+            ],
+            "clip": [
+              "CLIP"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "width",
+            "height",
+            "size_cond_factor",
+            "text",
+            "clip"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "CONDITIONING"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "CONDITIONING"
+        ],
+        "name": "CLIPTextEncodeSDXL+",
+        "display_name": "🔧 SDXL CLIPTextEncode",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/conditioning",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ConditioningCombineMultiple+",
+      "name": "🔧 Cond Combine Multiple",
+      "category": "essentials/conditioning",
+      "schema": {
+        "input": {
+          "required": {
+            "conditioning_1": [
+              "CONDITIONING"
+            ],
+            "conditioning_2": [
+              "CONDITIONING"
+            ]
+          },
+          "optional": {
+            "conditioning_3": [
+              "CONDITIONING"
+            ],
+            "conditioning_4": [
+              "CONDITIONING"
+            ],
+            "conditioning_5": [
+              "CONDITIONING"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "conditioning_1",
+            "conditioning_2"
+          ],
+          "optional": [
+            "conditioning_3",
+            "conditioning_4",
+            "conditioning_5"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "CONDITIONING"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "CONDITIONING"
+        ],
+        "name": "ConditioningCombineMultiple+",
+        "display_name": "🔧 Cond Combine Multiple",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/conditioning",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ConsoleDebug+",
+      "name": "🔧 Console Debug",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "value": [
+              "*",
+              {}
+            ]
+          },
+          "optional": {
+            "prefix": [
+              "STRING",
+              {
+                "multiline": false,
+                "default": "Value:"
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "value"
+          ],
+          "optional": [
+            "prefix"
+          ]
+        },
+        "is_input_list": false,
+        "output": [],
+        "output_is_list": [],
+        "output_name": [],
+        "name": "ConsoleDebug+",
+        "display_name": "🔧 Console Debug",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": true,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "DebugTensorShape+",
+      "name": "🔧 Debug Tensor Shape",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "tensor": [
+              "*",
+              {}
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "tensor"
+          ]
+        },
+        "is_input_list": false,
+        "output": [],
+        "output_is_list": [],
+        "output_name": [],
+        "name": "DebugTensorShape+",
+        "display_name": "🔧 Debug Tensor Shape",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": true,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "DisplayAny",
+      "name": "🔧 Display Any",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "input": [
+              "*",
+              {}
+            ],
+            "mode": [
+              [
+                "raw value",
+                "tensor shape"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "input",
+            "mode"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "STRING"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "STRING"
+        ],
+        "name": "DisplayAny",
+        "display_name": "🔧 Display Any",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": true,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "DrawText+",
+      "name": "🔧 Draw Text",
+      "category": "essentials/text",
+      "schema": {
+        "input": {
+          "required": {
+            "text": [
+              "STRING",
+              {
+                "multiline": true,
+                "dynamicPrompts": true,
+                "default": "Hello, World!"
+              }
+            ],
+            "font": [
+              [
+                "ShareTechMono-Regular.ttf"
+              ]
+            ],
+            "size": [
+              "INT",
+              {
+                "default": 56,
+                "min": 1,
+                "max": 9999,
+                "step": 1
+              }
+            ],
+            "color": [
+              "STRING",
+              {
+                "multiline": false,
+                "default": "#FFFFFF"
+              }
+            ],
+            "background_color": [
+              "STRING",
+              {
+                "multiline": false,
+                "default": "#00000000"
+              }
+            ],
+            "shadow_distance": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 100,
+                "step": 1
+              }
+            ],
+            "shadow_blur": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 100,
+                "step": 1
+              }
+            ],
+            "shadow_color": [
+              "STRING",
+              {
+                "multiline": false,
+                "default": "#000000"
+              }
+            ],
+            "horizontal_align": [
+              [
+                "left",
+                "center",
+                "right"
+              ]
+            ],
+            "vertical_align": [
+              [
+                "top",
+                "center",
+                "bottom"
+              ]
+            ],
+            "offset_x": [
+              "INT",
+              {
+                "default": 0,
+                "min": -16384,
+                "max": 16384,
+                "step": 1
+              }
+            ],
+            "offset_y": [
+              "INT",
+              {
+                "default": 0,
+                "min": -16384,
+                "max": 16384,
+                "step": 1
+              }
+            ],
+            "direction": [
+              [
+                "ltr",
+                "rtl"
+              ]
+            ]
+          },
+          "optional": {
+            "img_composite": [
+              "IMAGE"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "text",
+            "font",
+            "size",
+            "color",
+            "background_color",
+            "shadow_distance",
+            "shadow_blur",
+            "shadow_color",
+            "horizontal_align",
+            "vertical_align",
+            "offset_x",
+            "offset_y",
+            "direction"
+          ],
+          "optional": [
+            "img_composite"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE",
+          "MASK"
+        ],
+        "output_is_list": [
+          false,
+          false
+        ],
+        "output_name": [
+          "IMAGE",
+          "MASK"
+        ],
+        "name": "DrawText+",
+        "display_name": "🔧 Draw Text",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/text",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "FluxAttentionSeeker+",
+      "name": "🔧 Flux Attention Seeker",
+      "category": "essentials/conditioning",
+      "schema": {
+        "input": {
+          "required": {
+            "clip": [
+              "CLIP"
+            ],
+            "apply_to_query": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "apply_to_key": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "apply_to_value": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "apply_to_out": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "clip_l_0": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_1": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_2": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_3": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_4": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_5": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_6": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_7": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_8": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_9": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_10": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_11": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_0": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_1": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_2": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_3": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_4": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_5": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_6": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_7": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_8": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_9": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_10": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_11": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_12": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_13": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_14": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_15": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_16": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_17": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_18": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_19": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_20": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_21": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_22": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_23": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "clip",
+            "apply_to_query",
+            "apply_to_key",
+            "apply_to_value",
+            "apply_to_out",
+            "clip_l_0",
+            "clip_l_1",
+            "clip_l_2",
+            "clip_l_3",
+            "clip_l_4",
+            "clip_l_5",
+            "clip_l_6",
+            "clip_l_7",
+            "clip_l_8",
+            "clip_l_9",
+            "clip_l_10",
+            "clip_l_11",
+            "t5xxl_0",
+            "t5xxl_1",
+            "t5xxl_2",
+            "t5xxl_3",
+            "t5xxl_4",
+            "t5xxl_5",
+            "t5xxl_6",
+            "t5xxl_7",
+            "t5xxl_8",
+            "t5xxl_9",
+            "t5xxl_10",
+            "t5xxl_11",
+            "t5xxl_12",
+            "t5xxl_13",
+            "t5xxl_14",
+            "t5xxl_15",
+            "t5xxl_16",
+            "t5xxl_17",
+            "t5xxl_18",
+            "t5xxl_19",
+            "t5xxl_20",
+            "t5xxl_21",
+            "t5xxl_22",
+            "t5xxl_23"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "CLIP"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "CLIP"
+        ],
+        "name": "FluxAttentionSeeker+",
+        "display_name": "🔧 Flux Attention Seeker",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/conditioning",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "FluxBlocksBuster+",
+      "name": "🔧 Flux Model Blocks Buster",
+      "category": "essentials/conditioning",
+      "schema": {
+        "input": {
+          "required": {
+            "model": [
+              "MODEL"
+            ],
+            "blocks": [
+              "STRING",
+              {
+                "default": "## 0 = 1.0\n## 1 = 1.0\n## 2 = 1.0\n## 3 = 1.0\n## 4 = 1.0\n## 5 = 1.0\n## 6 = 1.0\n## 7 = 1.0\n## 8 = 1.0\n## 9 = 1.0\n## 10 = 1.0\n## 11 = 1.0\n## 12 = 1.0\n## 13 = 1.0\n## 14 = 1.0\n## 15 = 1.0\n## 16 = 1.0\n## 17 = 1.0\n## 18 = 1.0\n# 0 = 1.0\n# 1 = 1.0\n# 2 = 1.0\n# 3 = 1.0\n# 4 = 1.0\n# 5 = 1.0\n# 6 = 1.0\n# 7 = 1.0\n# 8 = 1.0\n# 9 = 1.0\n# 10 = 1.0\n# 11 = 1.0\n# 12 = 1.0\n# 13 = 1.0\n# 14 = 1.0\n# 15 = 1.0\n# 16 = 1.0\n# 17 = 1.0\n# 18 = 1.0\n# 19 = 1.0\n# 20 = 1.0\n# 21 = 1.0\n# 22 = 1.0\n# 23 = 1.0\n# 24 = 1.0\n# 25 = 1.0\n# 26 = 1.0\n# 27 = 1.0\n# 28 = 1.0\n# 29 = 1.0\n# 30 = 1.0\n# 31 = 1.0\n# 32 = 1.0\n# 33 = 1.0\n# 34 = 1.0\n# 35 = 1.0\n# 36 = 1.0\n# 37 = 1.0",
+                "multiline": true,
+                "dynamicPrompts": true
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "model",
+            "blocks"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MODEL",
+          "STRING"
+        ],
+        "output_is_list": [
+          false,
+          false
+        ],
+        "output_name": [
+          "MODEL",
+          "patched_blocks"
+        ],
+        "name": "FluxBlocksBuster+",
+        "display_name": "🔧 Flux Model Blocks Buster",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/conditioning",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "FluxSamplerParams+",
+      "name": "🔧 Flux Sampler Parameters",
+      "category": "essentials/sampling",
+      "schema": {
+        "input": {
+          "required": {
+            "model": [
+              "MODEL"
+            ],
+            "conditioning": [
+              "CONDITIONING"
+            ],
+            "latent_image": [
+              "LATENT"
+            ],
+            "seed": [
+              "STRING",
+              {
+                "multiline": false,
+                "dynamicPrompts": false,
+                "default": "?"
+              }
+            ],
+            "sampler": [
+              "STRING",
+              {
+                "multiline": false,
+                "dynamicPrompts": false,
+                "default": "euler"
+              }
+            ],
+            "scheduler": [
+              "STRING",
+              {
+                "multiline": false,
+                "dynamicPrompts": false,
+                "default": "simple"
+              }
+            ],
+            "steps": [
+              "STRING",
+              {
+                "multiline": false,
+                "dynamicPrompts": false,
+                "default": "20"
+              }
+            ],
+            "guidance": [
+              "STRING",
+              {
+                "multiline": false,
+                "dynamicPrompts": false,
+                "default": "3.5"
+              }
+            ],
+            "max_shift": [
+              "STRING",
+              {
+                "multiline": false,
+                "dynamicPrompts": false,
+                "default": ""
+              }
+            ],
+            "base_shift": [
+              "STRING",
+              {
+                "multiline": false,
+                "dynamicPrompts": false,
+                "default": ""
+              }
+            ],
+            "denoise": [
+              "STRING",
+              {
+                "multiline": false,
+                "dynamicPrompts": false,
+                "default": "1.0"
+              }
+            ]
+          },
+          "optional": {
+            "loras": [
+              "LORA_PARAMS"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "model",
+            "conditioning",
+            "latent_image",
+            "seed",
+            "sampler",
+            "scheduler",
+            "steps",
+            "guidance",
+            "max_shift",
+            "base_shift",
+            "denoise"
+          ],
+          "optional": [
+            "loras"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "LATENT",
+          "SAMPLER_PARAMS"
+        ],
+        "output_is_list": [
+          false,
+          false
+        ],
+        "output_name": [
+          "latent",
+          "params"
+        ],
+        "name": "FluxSamplerParams+",
+        "display_name": "🔧 Flux Sampler Parameters",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/sampling",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "GetImageSize+",
+      "name": "🔧 Get Image Size",
+      "category": "essentials/image utils",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "INT",
+          "INT",
+          "INT"
+        ],
+        "output_is_list": [
+          false,
+          false,
+          false
+        ],
+        "output_name": [
+          "width",
+          "height",
+          "count"
+        ],
+        "name": "GetImageSize+",
+        "display_name": "🔧 Get Image Size",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image utils",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "GuidanceTimestepping+",
+      "name": "🔧 Guidance Timestep (experimental)",
+      "category": "essentials/sampling",
+      "schema": {
+        "input": {
+          "required": {
+            "model": [
+              "MODEL"
+            ],
+            "value": [
+              "FLOAT",
+              {
+                "default": 2.0,
+                "min": 0.0,
+                "max": 100.0,
+                "step": 0.05
+              }
+            ],
+            "start_at": [
+              "FLOAT",
+              {
+                "default": 0.2,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.01
+              }
+            ],
+            "end_at": [
+              "FLOAT",
+              {
+                "default": 0.8,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.01
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "model",
+            "value",
+            "start_at",
+            "end_at"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MODEL"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MODEL"
+        ],
+        "name": "GuidanceTimestepping+",
+        "display_name": "🔧 Guidance Timestep (experimental)",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/sampling",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageApplyLUT+",
+      "name": "🔧 Image Apply LUT",
+      "category": "essentials/image processing",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "lut_file": [
+              [
+                "put_luts_files_here.txt"
+              ]
+            ],
+            "gamma_correction": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "clip_values": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "strength": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "lut_file",
+            "gamma_correction",
+            "clip_values",
+            "strength"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageApplyLUT+",
+        "display_name": "🔧 Image Apply LUT",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image processing",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageBatchMultiple+",
+      "name": "🔧 Images Batch Multiple",
+      "category": "essentials/image batch",
+      "schema": {
+        "input": {
+          "required": {
+            "image_1": [
+              "IMAGE"
+            ],
+            "method": [
+              [
+                "nearest-exact",
+                "bilinear",
+                "area",
+                "bicubic",
+                "lanczos"
+              ],
+              {
+                "default": "lanczos"
+              }
+            ]
+          },
+          "optional": {
+            "image_2": [
+              "IMAGE"
+            ],
+            "image_3": [
+              "IMAGE"
+            ],
+            "image_4": [
+              "IMAGE"
+            ],
+            "image_5": [
+              "IMAGE"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image_1",
+            "method"
+          ],
+          "optional": [
+            "image_2",
+            "image_3",
+            "image_4",
+            "image_5"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageBatchMultiple+",
+        "display_name": "🔧 Images Batch Multiple",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image batch",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageBatchToList+",
+      "name": "🔧 Image Batch To List",
+      "category": "essentials/image batch",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          true
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageBatchToList+",
+        "display_name": "🔧 Image Batch To List",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image batch",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageCASharpening+",
+      "name": "🔧 Image Contrast Adaptive Sharpening",
+      "category": "essentials/image processing",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "amount": [
+              "FLOAT",
+              {
+                "default": 0.8,
+                "min": 0,
+                "max": 1,
+                "step": 0.05
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "amount"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageCASharpening+",
+        "display_name": "🔧 Image Contrast Adaptive Sharpening",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image processing",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageColorMatch+",
+      "name": "🔧 Image Color Match",
+      "category": "essentials/image processing",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "reference": [
+              "IMAGE"
+            ],
+            "color_space": [
+              [
+                "LAB",
+                "YCbCr",
+                "RGB",
+                "LUV",
+                "YUV",
+                "XYZ"
+              ]
+            ],
+            "factor": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05
+              }
+            ],
+            "device": [
+              [
+                "auto",
+                "cpu",
+                "gpu"
+              ]
+            ],
+            "batch_size": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 1024,
+                "step": 1
+              }
+            ]
+          },
+          "optional": {
+            "reference_mask": [
+              "MASK"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "reference",
+            "color_space",
+            "factor",
+            "device",
+            "batch_size"
+          ],
+          "optional": [
+            "reference_mask"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageColorMatch+",
+        "display_name": "🔧 Image Color Match",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image processing",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageColorMatchAdobe+",
+      "name": "🔧 Image Color Match Adobe",
+      "category": "essentials/image processing",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "reference": [
+              "IMAGE"
+            ],
+            "color_space": [
+              [
+                "RGB",
+                "LAB"
+              ]
+            ],
+            "luminance_factor": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 2.0,
+                "step": 0.05
+              }
+            ],
+            "color_intensity_factor": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 2.0,
+                "step": 0.05
+              }
+            ],
+            "fade_factor": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05
+              }
+            ],
+            "neutralization_factor": [
+              "FLOAT",
+              {
+                "default": 0.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05
+              }
+            ],
+            "device": [
+              [
+                "auto",
+                "cpu",
+                "gpu"
+              ]
+            ]
+          },
+          "optional": {
+            "reference_mask": [
+              "MASK"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "reference",
+            "color_space",
+            "luminance_factor",
+            "color_intensity_factor",
+            "fade_factor",
+            "neutralization_factor",
+            "device"
+          ],
+          "optional": [
+            "reference_mask"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageColorMatchAdobe+",
+        "display_name": "🔧 Image Color Match Adobe",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image processing",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageComposite+",
+      "name": "🔧 Image Composite",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "destination": [
+              "IMAGE"
+            ],
+            "source": [
+              "IMAGE"
+            ],
+            "x": [
+              "INT",
+              {
+                "default": 0,
+                "min": -16384,
+                "max": 16384,
+                "step": 1
+              }
+            ],
+            "y": [
+              "INT",
+              {
+                "default": 0,
+                "min": -16384,
+                "max": 16384,
+                "step": 1
+              }
+            ],
+            "offset_x": [
+              "INT",
+              {
+                "default": 0,
+                "min": -16384,
+                "max": 16384,
+                "step": 1
+              }
+            ],
+            "offset_y": [
+              "INT",
+              {
+                "default": 0,
+                "min": -16384,
+                "max": 16384,
+                "step": 1
+              }
+            ]
+          },
+          "optional": {
+            "mask": [
+              "MASK"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "destination",
+            "source",
+            "x",
+            "y",
+            "offset_x",
+            "offset_y"
+          ],
+          "optional": [
+            "mask"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageComposite+",
+        "display_name": "🔧 Image Composite",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageCompositeFromMaskBatch+",
+      "name": "🔧 Image Composite From Mask Batch",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "image_from": [
+              "IMAGE"
+            ],
+            "image_to": [
+              "IMAGE"
+            ],
+            "mask": [
+              "MASK"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image_from",
+            "image_to",
+            "mask"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageCompositeFromMaskBatch+",
+        "display_name": "🔧 Image Composite From Mask Batch",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageCrop+",
+      "name": "🔧 Image Crop",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "width": [
+              "INT",
+              {
+                "default": 256,
+                "min": 0,
+                "max": 16384,
+                "step": 8
+              }
+            ],
+            "height": [
+              "INT",
+              {
+                "default": 256,
+                "min": 0,
+                "max": 16384,
+                "step": 8
+              }
+            ],
+            "position": [
+              [
+                "top-left",
+                "top-center",
+                "top-right",
+                "right-center",
+                "bottom-right",
+                "bottom-center",
+                "bottom-left",
+                "left-center",
+                "center"
+              ]
+            ],
+            "x_offset": [
+              "INT",
+              {
+                "default": 0,
+                "min": -99999,
+                "step": 1
+              }
+            ],
+            "y_offset": [
+              "INT",
+              {
+                "default": 0,
+                "min": -99999,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "width",
+            "height",
+            "position",
+            "x_offset",
+            "y_offset"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE",
+          "INT",
+          "INT"
+        ],
+        "output_is_list": [
+          false,
+          false,
+          false
+        ],
+        "output_name": [
+          "IMAGE",
+          "x",
+          "y"
+        ],
+        "name": "ImageCrop+",
+        "display_name": "🔧 Image Crop",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageDesaturate+",
+      "name": "🔧 Image Desaturate",
+      "category": "essentials/image processing",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "factor": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05
+              }
+            ],
+            "method": [
+              [
+                "luminance (Rec.709)",
+                "luminance (Rec.601)",
+                "average",
+                "lightness"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "factor",
+            "method"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageDesaturate+",
+        "display_name": "🔧 Image Desaturate",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image processing",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageEnhanceDifference+",
+      "name": "🔧 Image Enhance Difference",
+      "category": "essentials/image analysis",
+      "schema": {
+        "input": {
+          "required": {
+            "image1": [
+              "IMAGE"
+            ],
+            "image2": [
+              "IMAGE"
+            ],
+            "exponent": [
+              "FLOAT",
+              {
+                "default": 0.75,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image1",
+            "image2",
+            "exponent"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageEnhanceDifference+",
+        "display_name": "🔧 Image Enhance Difference",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image analysis",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageExpandBatch+",
+      "name": "🔧 Image Expand Batch",
+      "category": "essentials/image batch",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "size": [
+              "INT",
+              {
+                "default": 16,
+                "min": 1,
+                "step": 1
+              }
+            ],
+            "method": [
+              [
+                "expand",
+                "repeat all",
+                "repeat first",
+                "repeat last"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "size",
+            "method"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageExpandBatch+",
+        "display_name": "🔧 Image Expand Batch",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image batch",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageFlip+",
+      "name": "🔧 Image Flip",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "axis": [
+              [
+                "x",
+                "y",
+                "xy"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "axis"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageFlip+",
+        "display_name": "🔧 Image Flip",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageFromBatch+",
+      "name": "🔧 Image From Batch",
+      "category": "essentials/image batch",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "start": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "step": 1
+              }
+            ],
+            "length": [
+              "INT",
+              {
+                "default": -1,
+                "min": -1,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "start",
+            "length"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageFromBatch+",
+        "display_name": "🔧 Image From Batch",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image batch",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageHistogramMatch+",
+      "name": "🔧 Image Histogram Match",
+      "category": "essentials/image processing",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "reference": [
+              "IMAGE"
+            ],
+            "method": [
+              [
+                "pytorch",
+                "skimage"
+              ]
+            ],
+            "factor": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05
+              }
+            ],
+            "device": [
+              [
+                "auto",
+                "cpu",
+                "gpu"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "reference",
+            "method",
+            "factor",
+            "device"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageHistogramMatch+",
+        "display_name": "🔧 Image Histogram Match",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image processing",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageListToBatch+",
+      "name": "🔧 Image List To Batch",
+      "category": "essentials/image batch",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image"
+          ]
+        },
+        "is_input_list": true,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageListToBatch+",
+        "display_name": "🔧 Image List To Batch",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image batch",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImagePosterize+",
+      "name": "🔧 Image Posterize",
+      "category": "essentials/image processing",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "threshold": [
+              "FLOAT",
+              {
+                "default": 0.5,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "threshold"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImagePosterize+",
+        "display_name": "🔧 Image Posterize",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image processing",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImagePreviewFromLatent+",
+      "name": "🔧 Image Preview From Latent",
+      "category": "essentials/image utils",
+      "schema": {
+        "input": {
+          "required": {
+            "latent": [
+              "LATENT"
+            ],
+            "vae": [
+              "VAE"
+            ],
+            "tile_size": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 4096,
+                "step": 64
+              }
+            ]
+          },
+          "optional": {
+            "image": [
+              [
+                "none"
+              ],
+              {
+                "image_upload": false
+              }
+            ]
+          },
+          "hidden": {
+            "prompt": "PROMPT",
+            "extra_pnginfo": "EXTRA_PNGINFO"
+          }
+        },
+        "input_order": {
+          "required": [
+            "latent",
+            "vae",
+            "tile_size"
+          ],
+          "optional": [
+            "image"
+          ],
+          "hidden": [
+            "prompt",
+            "extra_pnginfo"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE",
+          "MASK",
+          "INT",
+          "INT"
+        ],
+        "output_is_list": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "output_name": [
+          "IMAGE",
+          "MASK",
+          "width",
+          "height"
+        ],
+        "name": "ImagePreviewFromLatent+",
+        "display_name": "🔧 Image Preview From Latent",
+        "description": "Saves the input images to your ComfyUI output directory.",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image utils",
+        "output_node": true,
+        "has_intermediate_output": false,
+        "search_aliases": [
+          "save",
+          "save image",
+          "export image",
+          "output image",
+          "write image",
+          "download"
+        ],
+        "essentials_category": "Basics"
+      }
+    },
+    {
+      "id": "ImageRandomTransform+",
+      "name": "🔧 Image Random Transform",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "seed": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 18446744073709551615
+              }
+            ],
+            "repeat": [
+              "INT",
+              {
+                "default": 1,
+                "min": 1,
+                "max": 256,
+                "step": 1
+              }
+            ],
+            "variation": [
+              "FLOAT",
+              {
+                "default": 0.1,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "seed",
+            "repeat",
+            "variation"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageRandomTransform+",
+        "display_name": "🔧 Image Random Transform",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageRemoveAlpha+",
+      "name": "🔧 Image Remove Alpha",
+      "category": "essentials/image utils",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageRemoveAlpha+",
+        "display_name": "🔧 Image Remove Alpha",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image utils",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageRemoveBackground+",
+      "name": "🔧 Image Remove Background",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "rembg_session": [
+              "REMBG_SESSION"
+            ],
+            "image": [
+              "IMAGE"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "rembg_session",
+            "image"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE",
+          "MASK"
+        ],
+        "output_is_list": [
+          false,
+          false
+        ],
+        "output_name": [
+          "IMAGE",
+          "MASK"
+        ],
+        "name": "ImageRemoveBackground+",
+        "display_name": "🔧 Image Remove Background",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageResize+",
+      "name": "🔧 Image Resize",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "width": [
+              "INT",
+              {
+                "default": 512,
+                "min": 0,
+                "max": 16384,
+                "step": 1
+              }
+            ],
+            "height": [
+              "INT",
+              {
+                "default": 512,
+                "min": 0,
+                "max": 16384,
+                "step": 1
+              }
+            ],
+            "interpolation": [
+              [
+                "nearest",
+                "bilinear",
+                "bicubic",
+                "area",
+                "nearest-exact",
+                "lanczos"
+              ]
+            ],
+            "method": [
+              [
+                "stretch",
+                "keep proportion",
+                "fill / crop",
+                "pad"
+              ]
+            ],
+            "condition": [
+              [
+                "always",
+                "downscale if bigger",
+                "upscale if smaller",
+                "if bigger area",
+                "if smaller area"
+              ]
+            ],
+            "multiple_of": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 512,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "width",
+            "height",
+            "interpolation",
+            "method",
+            "condition",
+            "multiple_of"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE",
+          "INT",
+          "INT"
+        ],
+        "output_is_list": [
+          false,
+          false,
+          false
+        ],
+        "output_name": [
+          "IMAGE",
+          "width",
+          "height"
+        ],
+        "name": "ImageResize+",
+        "display_name": "🔧 Image Resize",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageSeamCarving+",
+      "name": "🔧 Image Seam Carving",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "width": [
+              "INT",
+              {
+                "default": 512,
+                "min": 1,
+                "max": 16384,
+                "step": 1
+              }
+            ],
+            "height": [
+              "INT",
+              {
+                "default": 512,
+                "min": 1,
+                "max": 16384,
+                "step": 1
+              }
+            ],
+            "energy": [
+              [
+                "backward",
+                "forward"
+              ]
+            ],
+            "order": [
+              [
+                "width-first",
+                "height-first"
+              ]
+            ]
+          },
+          "optional": {
+            "keep_mask": [
+              "MASK"
+            ],
+            "drop_mask": [
+              "MASK"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "width",
+            "height",
+            "energy",
+            "order"
+          ],
+          "optional": [
+            "keep_mask",
+            "drop_mask"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageSeamCarving+",
+        "display_name": "🔧 Image Seam Carving",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageSmartSharpen+",
+      "name": "🔧 Image Smart Sharpen",
+      "category": "essentials/image processing",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "noise_radius": [
+              "INT",
+              {
+                "default": 7,
+                "min": 1,
+                "max": 25,
+                "step": 1
+              }
+            ],
+            "preserve_edges": [
+              "FLOAT",
+              {
+                "default": 0.75,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05
+              }
+            ],
+            "sharpen": [
+              "FLOAT",
+              {
+                "default": 5.0,
+                "min": 0.0,
+                "max": 25.0,
+                "step": 0.5
+              }
+            ],
+            "ratio": [
+              "FLOAT",
+              {
+                "default": 0.5,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "noise_radius",
+            "preserve_edges",
+            "sharpen",
+            "ratio"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageSmartSharpen+",
+        "display_name": "🔧 Image Smart Sharpen",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image processing",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageTile+",
+      "name": "🔧 Image Tile",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "rows": [
+              "INT",
+              {
+                "default": 2,
+                "min": 1,
+                "max": 256,
+                "step": 1
+              }
+            ],
+            "cols": [
+              "INT",
+              {
+                "default": 2,
+                "min": 1,
+                "max": 256,
+                "step": 1
+              }
+            ],
+            "overlap": [
+              "FLOAT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 0.5,
+                "step": 0.01
+              }
+            ],
+            "overlap_x": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 8192,
+                "step": 1
+              }
+            ],
+            "overlap_y": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 8192,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "rows",
+            "cols",
+            "overlap",
+            "overlap_x",
+            "overlap_y"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE",
+          "INT",
+          "INT",
+          "INT",
+          "INT"
+        ],
+        "output_is_list": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "output_name": [
+          "IMAGE",
+          "tile_width",
+          "tile_height",
+          "overlap_x",
+          "overlap_y"
+        ],
+        "name": "ImageTile+",
+        "display_name": "🔧 Image Tile",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageToDevice+",
+      "name": "🔧 Image To Device",
+      "category": "essentials/image utils",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "device": [
+              [
+                "auto",
+                "cpu",
+                "gpu"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "device"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageToDevice+",
+        "display_name": "🔧 Image To Device",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image utils",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ImageUntile+",
+      "name": "🔧 Image Untile",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "tiles": [
+              "IMAGE"
+            ],
+            "overlap_x": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 8192,
+                "step": 1
+              }
+            ],
+            "overlap_y": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 8192,
+                "step": 1
+              }
+            ],
+            "rows": [
+              "INT",
+              {
+                "default": 2,
+                "min": 1,
+                "max": 256,
+                "step": 1
+              }
+            ],
+            "cols": [
+              "INT",
+              {
+                "default": 2,
+                "min": 1,
+                "max": 256,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "tiles",
+            "overlap_x",
+            "overlap_y",
+            "rows",
+            "cols"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "ImageUntile+",
+        "display_name": "🔧 Image Untile",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "InjectLatentNoise+",
+      "name": "🔧 Inject Latent Noise",
+      "category": "essentials/sampling",
+      "schema": {
+        "input": {
+          "required": {
+            "latent": [
+              "LATENT"
+            ],
+            "noise_seed": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 18446744073709551615
+              }
+            ],
+            "noise_strength": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": -20.0,
+                "max": 20.0,
+                "step": 0.01,
+                "round": 0.01
+              }
+            ],
+            "normalize": [
+              [
+                "false",
+                "true"
+              ],
+              {
+                "default": "false"
+              }
+            ]
+          },
+          "optional": {
+            "mask": [
+              "MASK"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "latent",
+            "noise_seed",
+            "noise_strength",
+            "normalize"
+          ],
+          "optional": [
+            "mask"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "LATENT"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "LATENT"
+        ],
+        "name": "InjectLatentNoise+",
+        "display_name": "🔧 Inject Latent Noise",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/sampling",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "KSamplerVariationsStochastic+",
+      "name": "🔧 KSampler Stochastic Variations",
+      "category": "essentials/sampling",
+      "schema": {
+        "input": {
+          "required": {
+            "model": [
+              "MODEL"
+            ],
+            "latent_image": [
+              "LATENT"
+            ],
+            "noise_seed": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 18446744073709551615
+              }
+            ],
+            "steps": [
+              "INT",
+              {
+                "default": 25,
+                "min": 1,
+                "max": 10000
+              }
+            ],
+            "cfg": [
+              "FLOAT",
+              {
+                "default": 7.0,
+                "min": 0.0,
+                "max": 100.0,
+                "step": 0.1,
+                "round": 0.01
+              }
+            ],
+            "sampler": [
+              [
+                "euler",
+                "euler_cfg_pp",
+                "euler_ancestral",
+                "euler_ancestral_cfg_pp",
+                "heun",
+                "heunpp2",
+                "exp_heun_2_x0",
+                "exp_heun_2_x0_sde",
+                "dpm_2",
+                "dpm_2_ancestral",
+                "lms",
+                "dpm_fast",
+                "dpm_adaptive",
+                "dpmpp_2s_ancestral",
+                "dpmpp_2s_ancestral_cfg_pp",
+                "dpmpp_sde",
+                "dpmpp_sde_gpu",
+                "dpmpp_2m",
+                "dpmpp_2m_cfg_pp",
+                "dpmpp_2m_sde",
+                "dpmpp_2m_sde_gpu",
+                "dpmpp_2m_sde_heun",
+                "dpmpp_2m_sde_heun_gpu",
+                "dpmpp_3m_sde",
+                "dpmpp_3m_sde_gpu",
+                "ddpm",
+                "lcm",
+                "ipndm",
+                "ipndm_v",
+                "deis",
+                "cfgpp_ud10_ab",
+                "res_multistep",
+                "res_multistep_cfg_pp",
+                "res_multistep_ancestral",
+                "res_multistep_ancestral_cfg_pp",
+                "gradient_estimation",
+                "gradient_estimation_cfg_pp",
+                "er_sde",
+                "seeds_2",
+                "seeds_3",
+                "sa_solver",
+                "sa_solver_pece",
+                "ddim",
+                "uni_pc",
+                "uni_pc_bh2"
+              ]
+            ],
+            "scheduler": [
+              [
+                "simple",
+                "sgm_uniform",
+                "karras",
+                "exponential",
+                "ddim_uniform",
+                "beta",
+                "normal",
+                "linear_quadratic",
+                "kl_optimal"
+              ]
+            ],
+            "positive": [
+              "CONDITIONING"
+            ],
+            "negative": [
+              "CONDITIONING"
+            ],
+            "variation_seed": [
+              "INT:seed",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 18446744073709551615
+              }
+            ],
+            "variation_strength": [
+              "FLOAT",
+              {
+                "default": 0.2,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05,
+                "round": 0.01
+              }
+            ],
+            "cfg_scale": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05,
+                "round": 0.01
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "model",
+            "latent_image",
+            "noise_seed",
+            "steps",
+            "cfg",
+            "sampler",
+            "scheduler",
+            "positive",
+            "negative",
+            "variation_seed",
+            "variation_strength",
+            "cfg_scale"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "LATENT"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "LATENT"
+        ],
+        "name": "KSamplerVariationsStochastic+",
+        "display_name": "🔧 KSampler Stochastic Variations",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/sampling",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "KSamplerVariationsWithNoise+",
+      "name": "🔧 KSampler Variations with Noise Injection",
+      "category": "essentials/sampling",
+      "schema": {
+        "input": {
+          "required": {
+            "model": [
+              "MODEL"
+            ],
+            "latent_image": [
+              "LATENT"
+            ],
+            "main_seed": [
+              "INT:seed",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 18446744073709551615
+              }
+            ],
+            "steps": [
+              "INT",
+              {
+                "default": 20,
+                "min": 1,
+                "max": 10000
+              }
+            ],
+            "cfg": [
+              "FLOAT",
+              {
+                "default": 8.0,
+                "min": 0.0,
+                "max": 100.0,
+                "step": 0.1,
+                "round": 0.01
+              }
+            ],
+            "sampler_name": [
+              [
+                "euler",
+                "euler_cfg_pp",
+                "euler_ancestral",
+                "euler_ancestral_cfg_pp",
+                "heun",
+                "heunpp2",
+                "exp_heun_2_x0",
+                "exp_heun_2_x0_sde",
+                "dpm_2",
+                "dpm_2_ancestral",
+                "lms",
+                "dpm_fast",
+                "dpm_adaptive",
+                "dpmpp_2s_ancestral",
+                "dpmpp_2s_ancestral_cfg_pp",
+                "dpmpp_sde",
+                "dpmpp_sde_gpu",
+                "dpmpp_2m",
+                "dpmpp_2m_cfg_pp",
+                "dpmpp_2m_sde",
+                "dpmpp_2m_sde_gpu",
+                "dpmpp_2m_sde_heun",
+                "dpmpp_2m_sde_heun_gpu",
+                "dpmpp_3m_sde",
+                "dpmpp_3m_sde_gpu",
+                "ddpm",
+                "lcm",
+                "ipndm",
+                "ipndm_v",
+                "deis",
+                "cfgpp_ud10_ab",
+                "res_multistep",
+                "res_multistep_cfg_pp",
+                "res_multistep_ancestral",
+                "res_multistep_ancestral_cfg_pp",
+                "gradient_estimation",
+                "gradient_estimation_cfg_pp",
+                "er_sde",
+                "seeds_2",
+                "seeds_3",
+                "sa_solver",
+                "sa_solver_pece",
+                "ddim",
+                "uni_pc",
+                "uni_pc_bh2"
+              ]
+            ],
+            "scheduler": [
+              [
+                "simple",
+                "sgm_uniform",
+                "karras",
+                "exponential",
+                "ddim_uniform",
+                "beta",
+                "normal",
+                "linear_quadratic",
+                "kl_optimal"
+              ]
+            ],
+            "positive": [
+              "CONDITIONING"
+            ],
+            "negative": [
+              "CONDITIONING"
+            ],
+            "variation_strength": [
+              "FLOAT",
+              {
+                "default": 0.17,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.01,
+                "round": 0.01
+              }
+            ],
+            "variation_seed": [
+              "INT:seed",
+              {
+                "default": 12345,
+                "min": 0,
+                "max": 18446744073709551615
+              }
+            ],
+            "denoise": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.01,
+                "round": 0.01
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "model",
+            "latent_image",
+            "main_seed",
+            "steps",
+            "cfg",
+            "sampler_name",
+            "scheduler",
+            "positive",
+            "negative",
+            "variation_strength",
+            "variation_seed",
+            "denoise"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "LATENT"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "LATENT"
+        ],
+        "name": "KSamplerVariationsWithNoise+",
+        "display_name": "🔧 KSampler Variations with Noise Injection",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/sampling",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "LoadCLIPSegModels+",
+      "name": "🔧 Load CLIPSeg Models",
+      "category": "essentials/segmentation",
+      "schema": {
+        "input": {
+          "required": {}
+        },
+        "input_order": {
+          "required": []
+        },
+        "is_input_list": false,
+        "output": [
+          "CLIP_SEG"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "CLIP_SEG"
+        ],
+        "name": "LoadCLIPSegModels+",
+        "display_name": "🔧 Load CLIPSeg Models",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/segmentation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "LorasForFluxParams+",
+      "name": "🔧 LoRA for Flux Parameters",
+      "category": "essentials/sampling",
+      "schema": {
+        "input": {
+          "required": {
+            "lora_1": [
+              [],
+              {
+                "tooltip": "The name of the LoRA."
+              }
+            ],
+            "strength_model_1": [
+              "STRING",
+              {
+                "multiline": false,
+                "dynamicPrompts": false,
+                "default": "1.0"
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "lora_1",
+            "strength_model_1"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "LORA_PARAMS"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "LORA_PARAMS"
+        ],
+        "name": "LorasForFluxParams+",
+        "display_name": "🔧 LoRA for Flux Parameters",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/sampling",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskBatch+",
+      "name": "🔧 Mask Batch",
+      "category": "essentials/mask batch",
+      "schema": {
+        "input": {
+          "required": {
+            "mask1": [
+              "MASK"
+            ],
+            "mask2": [
+              "MASK"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "mask1",
+            "mask2"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "MaskBatch+",
+        "display_name": "🔧 Mask Batch",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask batch",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskBlur+",
+      "name": "🔧 Mask Blur",
+      "category": "essentials/mask",
+      "schema": {
+        "input": {
+          "required": {
+            "mask": [
+              "MASK"
+            ],
+            "amount": [
+              "INT",
+              {
+                "default": 6,
+                "min": 0,
+                "max": 256,
+                "step": 1
+              }
+            ],
+            "device": [
+              [
+                "auto",
+                "cpu",
+                "gpu"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "mask",
+            "amount",
+            "device"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "MaskBlur+",
+        "display_name": "🔧 Mask Blur",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskBoundingBox+",
+      "name": "🔧 Mask Bounding Box",
+      "category": "essentials/mask",
+      "schema": {
+        "input": {
+          "required": {
+            "mask": [
+              "MASK"
+            ],
+            "padding": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 4096,
+                "step": 1
+              }
+            ],
+            "blur": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 256,
+                "step": 1
+              }
+            ]
+          },
+          "optional": {
+            "image_optional": [
+              "IMAGE"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "mask",
+            "padding",
+            "blur"
+          ],
+          "optional": [
+            "image_optional"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK",
+          "IMAGE",
+          "INT",
+          "INT",
+          "INT",
+          "INT"
+        ],
+        "output_is_list": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "output_name": [
+          "MASK",
+          "IMAGE",
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "name": "MaskBoundingBox+",
+        "display_name": "🔧 Mask Bounding Box",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskExpandBatch+",
+      "name": "🔧 Mask Expand Batch",
+      "category": "essentials/mask batch",
+      "schema": {
+        "input": {
+          "required": {
+            "mask": [
+              "MASK"
+            ],
+            "size": [
+              "INT",
+              {
+                "default": 16,
+                "min": 1,
+                "step": 1
+              }
+            ],
+            "method": [
+              [
+                "expand",
+                "repeat all",
+                "repeat first",
+                "repeat last"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "mask",
+            "size",
+            "method"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "MaskExpandBatch+",
+        "display_name": "🔧 Mask Expand Batch",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask batch",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskFix+",
+      "name": "🔧 Mask Fix",
+      "category": "essentials/mask",
+      "schema": {
+        "input": {
+          "required": {
+            "mask": [
+              "MASK"
+            ],
+            "erode_dilate": [
+              "INT",
+              {
+                "default": 0,
+                "min": -256,
+                "max": 256,
+                "step": 1
+              }
+            ],
+            "fill_holes": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 128,
+                "step": 1
+              }
+            ],
+            "remove_isolated_pixels": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 32,
+                "step": 1
+              }
+            ],
+            "smooth": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 256,
+                "step": 1
+              }
+            ],
+            "blur": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 256,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "mask",
+            "erode_dilate",
+            "fill_holes",
+            "remove_isolated_pixels",
+            "smooth",
+            "blur"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "MaskFix+",
+        "display_name": "🔧 Mask Fix",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskFlip+",
+      "name": "🔧 Mask Flip",
+      "category": "essentials/mask",
+      "schema": {
+        "input": {
+          "required": {
+            "mask": [
+              "MASK"
+            ],
+            "axis": [
+              [
+                "x",
+                "y",
+                "xy"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "mask",
+            "axis"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "MaskFlip+",
+        "display_name": "🔧 Mask Flip",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskFromBatch+",
+      "name": "🔧 Mask From Batch",
+      "category": "essentials/mask batch",
+      "schema": {
+        "input": {
+          "required": {
+            "mask": [
+              "MASK"
+            ],
+            "start": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "step": 1
+              }
+            ],
+            "length": [
+              "INT",
+              {
+                "default": 1,
+                "min": 1,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "mask",
+            "start",
+            "length"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "MaskFromBatch+",
+        "display_name": "🔧 Mask From Batch",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask batch",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskFromColor+",
+      "name": "🔧 Mask From Color",
+      "category": "essentials/mask",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "red": [
+              "INT",
+              {
+                "default": 255,
+                "min": 0,
+                "max": 255,
+                "step": 1
+              }
+            ],
+            "green": [
+              "INT",
+              {
+                "default": 255,
+                "min": 0,
+                "max": 255,
+                "step": 1
+              }
+            ],
+            "blue": [
+              "INT",
+              {
+                "default": 255,
+                "min": 0,
+                "max": 255,
+                "step": 1
+              }
+            ],
+            "threshold": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 127,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "red",
+            "green",
+            "blue",
+            "threshold"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "MaskFromColor+",
+        "display_name": "🔧 Mask From Color",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskFromList+",
+      "name": "🔧 Mask From List",
+      "category": "essentials/mask",
+      "schema": {
+        "input": {
+          "required": {
+            "width": [
+              "INT",
+              {
+                "default": 32,
+                "min": 0,
+                "max": 16384,
+                "step": 8
+              }
+            ],
+            "height": [
+              "INT",
+              {
+                "default": 32,
+                "min": 0,
+                "max": 16384,
+                "step": 8
+              }
+            ]
+          },
+          "optional": {
+            "values": [
+              "*",
+              {
+                "default": 0.0,
+                "min": 0.0,
+                "max": 1.0
+              }
+            ],
+            "str_values": [
+              "STRING",
+              {
+                "default": "",
+                "multiline": true,
+                "placeholder": "0.0, 0.5, 1.0"
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "width",
+            "height"
+          ],
+          "optional": [
+            "values",
+            "str_values"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "MaskFromList+",
+        "display_name": "🔧 Mask From List",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskFromRGBCMYBW+",
+      "name": "🔧 Mask From RGB/CMY/BW",
+      "category": "essentials/mask",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "threshold_r": [
+              "FLOAT",
+              {
+                "default": 0.15,
+                "min": 0.0,
+                "max": 1,
+                "step": 0.01
+              }
+            ],
+            "threshold_g": [
+              "FLOAT",
+              {
+                "default": 0.15,
+                "min": 0.0,
+                "max": 1,
+                "step": 0.01
+              }
+            ],
+            "threshold_b": [
+              "FLOAT",
+              {
+                "default": 0.15,
+                "min": 0.0,
+                "max": 1,
+                "step": 0.01
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "threshold_r",
+            "threshold_g",
+            "threshold_b"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK",
+          "MASK",
+          "MASK",
+          "MASK",
+          "MASK",
+          "MASK",
+          "MASK",
+          "MASK"
+        ],
+        "output_is_list": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "output_name": [
+          "red",
+          "green",
+          "blue",
+          "cyan",
+          "magenta",
+          "yellow",
+          "black",
+          "white"
+        ],
+        "name": "MaskFromRGBCMYBW+",
+        "display_name": "🔧 Mask From RGB/CMY/BW",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskFromSegmentation+",
+      "name": "🔧 Mask From Segmentation",
+      "category": "essentials/mask",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "segments": [
+              "INT",
+              {
+                "default": 6,
+                "min": 1,
+                "max": 16,
+                "step": 1
+              }
+            ],
+            "remove_isolated_pixels": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 32,
+                "step": 1
+              }
+            ],
+            "remove_small_masks": [
+              "FLOAT",
+              {
+                "default": 0.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.01
+              }
+            ],
+            "fill_holes": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "segments",
+            "remove_isolated_pixels",
+            "remove_small_masks",
+            "fill_holes"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "MaskFromSegmentation+",
+        "display_name": "🔧 Mask From Segmentation",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "MaskPreview+",
+      "name": "🔧 Mask Preview",
+      "category": "essentials/mask",
+      "schema": {
+        "input": {
+          "required": {
+            "mask": [
+              "MASK"
+            ]
+          },
+          "hidden": {
+            "prompt": "PROMPT",
+            "extra_pnginfo": "EXTRA_PNGINFO"
+          }
+        },
+        "input_order": {
+          "required": [
+            "mask"
+          ],
+          "hidden": [
+            "prompt",
+            "extra_pnginfo"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "images"
+        ],
+        "name": "MaskPreview+",
+        "display_name": "🔧 Mask Preview",
+        "description": "Saves the input images to your ComfyUI output directory.",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask",
+        "output_node": true,
+        "has_intermediate_output": false,
+        "search_aliases": [
+          "save",
+          "save image",
+          "export image",
+          "output image",
+          "write image",
+          "download"
+        ],
+        "essentials_category": "Basics"
+      }
+    },
+    {
+      "id": "MaskSmooth+",
+      "name": "🔧 Mask Smooth",
+      "category": "essentials/mask",
+      "schema": {
+        "input": {
+          "required": {
+            "mask": [
+              "MASK"
+            ],
+            "amount": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 127,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "mask",
+            "amount"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "MaskSmooth+",
+        "display_name": "🔧 Mask Smooth",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ModelCompile+",
+      "name": "🔧 Model Compile",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "model": [
+              "MODEL"
+            ],
+            "fullgraph": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dynamic": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "mode": [
+              [
+                "default",
+                "reduce-overhead",
+                "max-autotune",
+                "max-autotune-no-cudagraphs"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "model",
+            "fullgraph",
+            "dynamic",
+            "mode"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MODEL"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MODEL"
+        ],
+        "name": "ModelCompile+",
+        "display_name": "🔧 Model Compile",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "ModelSamplingSD3Advanced+",
+      "name": "🔧 Model Sampling SD3 Advanced",
+      "category": "essentials/sampling",
+      "schema": {
+        "input": {
+          "required": {
+            "model": [
+              "MODEL"
+            ],
+            "shift": [
+              "FLOAT",
+              {
+                "default": 3.0,
+                "min": 0.0,
+                "max": 100.0,
+                "step": 0.01
+              }
+            ],
+            "cut_off": [
+              "FLOAT",
+              {
+                "default": 0.5,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.05
+              }
+            ],
+            "shift_multiplier": [
+              "FLOAT",
+              {
+                "default": 2,
+                "min": 0,
+                "max": 10,
+                "step": 0.05
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "model",
+            "shift",
+            "cut_off",
+            "shift_multiplier"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MODEL"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MODEL"
+        ],
+        "name": "ModelSamplingSD3Advanced+",
+        "display_name": "🔧 Model Sampling SD3 Advanced",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/sampling",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "NoiseFromImage+",
+      "name": "🔧 Noise From Image",
+      "category": "essentials/image utils",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "noise_strenght": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.01
+              }
+            ],
+            "noise_size": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.01
+              }
+            ],
+            "color_noise": [
+              "FLOAT",
+              {
+                "default": 0.2,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.01
+              }
+            ],
+            "mask_strength": [
+              "FLOAT",
+              {
+                "default": 0.5,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.01
+              }
+            ],
+            "mask_scale_diff": [
+              "FLOAT",
+              {
+                "default": 0.0,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.01
+              }
+            ],
+            "mask_contrast": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 100.0,
+                "step": 0.1
+              }
+            ],
+            "saturation": [
+              "FLOAT",
+              {
+                "default": 2.0,
+                "min": 0.0,
+                "max": 100.0,
+                "step": 0.1
+              }
+            ],
+            "contrast": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 100.0,
+                "step": 0.1
+              }
+            ],
+            "blur": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": 0.0,
+                "max": 10.0,
+                "step": 0.1
+              }
+            ]
+          },
+          "optional": {
+            "noise_mask": [
+              "IMAGE"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "noise_strenght",
+            "noise_size",
+            "color_noise",
+            "mask_strength",
+            "mask_scale_diff",
+            "mask_contrast",
+            "saturation",
+            "contrast",
+            "blur"
+          ],
+          "optional": [
+            "noise_mask"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "NoiseFromImage+",
+        "display_name": "🔧 Noise From Image",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image utils",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "PixelOEPixelize+",
+      "name": "🔧 Pixelize",
+      "category": "essentials/image processing",
+      "schema": {
+        "input": {
+          "required": {
+            "image": [
+              "IMAGE"
+            ],
+            "downscale_mode": [
+              [
+                "contrast",
+                "bicubic",
+                "nearest",
+                "center",
+                "k-centroid"
+              ]
+            ],
+            "target_size": [
+              "INT",
+              {
+                "default": 128,
+                "min": 0,
+                "max": 16384,
+                "step": 8
+              }
+            ],
+            "patch_size": [
+              "INT",
+              {
+                "default": 16,
+                "min": 4,
+                "max": 32,
+                "step": 2
+              }
+            ],
+            "thickness": [
+              "INT",
+              {
+                "default": 2,
+                "min": 1,
+                "max": 16,
+                "step": 1
+              }
+            ],
+            "color_matching": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "upscale": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "image",
+            "downscale_mode",
+            "target_size",
+            "patch_size",
+            "thickness",
+            "color_matching",
+            "upscale"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "PixelOEPixelize+",
+        "display_name": "🔧 Pixelize",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image processing",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "PlotParameters+",
+      "name": "🔧 Plot Sampler Parameters",
+      "category": "essentials/sampling",
+      "schema": {
+        "input": {
+          "required": {
+            "images": [
+              "IMAGE"
+            ],
+            "params": [
+              "SAMPLER_PARAMS"
+            ],
+            "order_by": [
+              [
+                "none",
+                "time",
+                "seed",
+                "steps",
+                "denoise",
+                "sampler",
+                "scheduler",
+                "guidance",
+                "max_shift",
+                "base_shift",
+                "lora_strength"
+              ]
+            ],
+            "cols_value": [
+              [
+                "none",
+                "time",
+                "seed",
+                "steps",
+                "denoise",
+                "sampler",
+                "scheduler",
+                "guidance",
+                "max_shift",
+                "base_shift",
+                "lora_strength"
+              ]
+            ],
+            "cols_num": [
+              "INT",
+              {
+                "default": -1,
+                "min": -1,
+                "max": 1024
+              }
+            ],
+            "add_prompt": [
+              [
+                "false",
+                "true",
+                "excerpt"
+              ]
+            ],
+            "add_params": [
+              [
+                "false",
+                "true",
+                "changes only"
+              ],
+              {
+                "default": "true"
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "images",
+            "params",
+            "order_by",
+            "cols_value",
+            "cols_num",
+            "add_prompt",
+            "add_params"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "IMAGE"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "IMAGE"
+        ],
+        "name": "PlotParameters+",
+        "display_name": "🔧 Plot Sampler Parameters",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/sampling",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "RemBGSession+",
+      "name": "🔧 RemBG Session",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "model": [
+              [
+                "u2net: general purpose",
+                "u2netp: lightweight general purpose",
+                "u2net_human_seg: human segmentation",
+                "u2net_cloth_seg: cloths Parsing",
+                "silueta: very small u2net",
+                "isnet-general-use: general purpose",
+                "isnet-anime: anime illustrations",
+                "sam: general purpose"
+              ]
+            ],
+            "providers": [
+              [
+                "CPU",
+                "CUDA",
+                "ROCM",
+                "DirectML",
+                "OpenVINO",
+                "CoreML",
+                "Tensorrt",
+                "Azure"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "model",
+            "providers"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "REMBG_SESSION"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "REMBG_SESSION"
+        ],
+        "name": "RemBGSession+",
+        "display_name": "🔧 RemBG Session",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "RemoveLatentMask+",
+      "name": "🔧 Remove Latent Mask",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "samples": [
+              "LATENT"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "samples"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "LATENT"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "LATENT"
+        ],
+        "name": "RemoveLatentMask+",
+        "display_name": "🔧 Remove Latent Mask",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SD3AttentionSeekerLG+",
+      "name": "🔧 SD3 Attention Seeker L/G",
+      "category": "essentials/conditioning",
+      "schema": {
+        "input": {
+          "required": {
+            "clip": [
+              "CLIP"
+            ],
+            "apply_to_query": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "apply_to_key": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "apply_to_value": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "apply_to_out": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "clip_l_0": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_1": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_2": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_3": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_4": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_5": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_6": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_7": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_8": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_9": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_10": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_l_11": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_0": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_1": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_2": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_3": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_4": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_5": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_6": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_7": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_8": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_9": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_10": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_11": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_12": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_13": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_14": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_15": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_16": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_17": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_18": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_19": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_20": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_21": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_22": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_23": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_24": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_25": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_26": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_27": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_28": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_29": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_30": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "clip_g_31": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "clip",
+            "apply_to_query",
+            "apply_to_key",
+            "apply_to_value",
+            "apply_to_out",
+            "clip_l_0",
+            "clip_l_1",
+            "clip_l_2",
+            "clip_l_3",
+            "clip_l_4",
+            "clip_l_5",
+            "clip_l_6",
+            "clip_l_7",
+            "clip_l_8",
+            "clip_l_9",
+            "clip_l_10",
+            "clip_l_11",
+            "clip_g_0",
+            "clip_g_1",
+            "clip_g_2",
+            "clip_g_3",
+            "clip_g_4",
+            "clip_g_5",
+            "clip_g_6",
+            "clip_g_7",
+            "clip_g_8",
+            "clip_g_9",
+            "clip_g_10",
+            "clip_g_11",
+            "clip_g_12",
+            "clip_g_13",
+            "clip_g_14",
+            "clip_g_15",
+            "clip_g_16",
+            "clip_g_17",
+            "clip_g_18",
+            "clip_g_19",
+            "clip_g_20",
+            "clip_g_21",
+            "clip_g_22",
+            "clip_g_23",
+            "clip_g_24",
+            "clip_g_25",
+            "clip_g_26",
+            "clip_g_27",
+            "clip_g_28",
+            "clip_g_29",
+            "clip_g_30",
+            "clip_g_31"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "CLIP"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "CLIP"
+        ],
+        "name": "SD3AttentionSeekerLG+",
+        "display_name": "🔧 SD3 Attention Seeker L/G",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/conditioning",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SD3AttentionSeekerT5+",
+      "name": "🔧 SD3 Attention Seeker T5",
+      "category": "essentials/conditioning",
+      "schema": {
+        "input": {
+          "required": {
+            "clip": [
+              "CLIP"
+            ],
+            "apply_to_query": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "apply_to_key": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "apply_to_value": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "apply_to_out": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ],
+            "t5xxl_0": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_1": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_2": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_3": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_4": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_5": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_6": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_7": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_8": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_9": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_10": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_11": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_12": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_13": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_14": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_15": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_16": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_17": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_18": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_19": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_20": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_21": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_22": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ],
+            "t5xxl_23": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 1.0,
+                "min": 0,
+                "max": 5,
+                "step": 0.05
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "clip",
+            "apply_to_query",
+            "apply_to_key",
+            "apply_to_value",
+            "apply_to_out",
+            "t5xxl_0",
+            "t5xxl_1",
+            "t5xxl_2",
+            "t5xxl_3",
+            "t5xxl_4",
+            "t5xxl_5",
+            "t5xxl_6",
+            "t5xxl_7",
+            "t5xxl_8",
+            "t5xxl_9",
+            "t5xxl_10",
+            "t5xxl_11",
+            "t5xxl_12",
+            "t5xxl_13",
+            "t5xxl_14",
+            "t5xxl_15",
+            "t5xxl_16",
+            "t5xxl_17",
+            "t5xxl_18",
+            "t5xxl_19",
+            "t5xxl_20",
+            "t5xxl_21",
+            "t5xxl_22",
+            "t5xxl_23"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "CLIP"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "CLIP"
+        ],
+        "name": "SD3AttentionSeekerT5+",
+        "display_name": "🔧 SD3 Attention Seeker T5",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/conditioning",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SD3NegativeConditioning+",
+      "name": "🔧 SD3 Negative Conditioning",
+      "category": "essentials/conditioning",
+      "schema": {
+        "input": {
+          "required": {
+            "conditioning": [
+              "CONDITIONING"
+            ],
+            "end": [
+              "FLOAT",
+              {
+                "default": 0.1,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.001
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "conditioning",
+            "end"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "CONDITIONING"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "CONDITIONING"
+        ],
+        "name": "SD3NegativeConditioning+",
+        "display_name": "🔧 SD3 Negative Conditioning",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/conditioning",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SDXLEmptyLatentSizePicker+",
+      "name": "🔧 Empty Latent Size Picker",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "resolution": [
+              [
+                "704x1408 (0.5)",
+                "704x1344 (0.52)",
+                "768x1344 (0.57)",
+                "768x1280 (0.6)",
+                "832x1216 (0.68)",
+                "832x1152 (0.72)",
+                "896x1152 (0.78)",
+                "896x1088 (0.82)",
+                "960x1088 (0.88)",
+                "960x1024 (0.94)",
+                "1024x1024 (1.0)",
+                "1024x960 (1.07)",
+                "1088x960 (1.13)",
+                "1088x896 (1.21)",
+                "1152x896 (1.29)",
+                "1152x832 (1.38)",
+                "1216x832 (1.46)",
+                "1280x768 (1.67)",
+                "1344x768 (1.75)",
+                "1344x704 (1.91)",
+                "1408x704 (2.0)",
+                "1472x704 (2.09)",
+                "1536x640 (2.4)",
+                "1600x640 (2.5)",
+                "1664x576 (2.89)",
+                "1728x576 (3.0)"
+              ],
+              {
+                "default": "1024x1024 (1.0)"
+              }
+            ],
+            "batch_size": [
+              "INT",
+              {
+                "default": 1,
+                "min": 1,
+                "max": 4096
+              }
+            ],
+            "width_override": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 16384,
+                "step": 8
+              }
+            ],
+            "height_override": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 16384,
+                "step": 8
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "resolution",
+            "batch_size",
+            "width_override",
+            "height_override"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "LATENT",
+          "INT",
+          "INT"
+        ],
+        "output_is_list": [
+          false,
+          false,
+          false
+        ],
+        "output_name": [
+          "LATENT",
+          "width",
+          "height"
+        ],
+        "name": "SDXLEmptyLatentSizePicker+",
+        "display_name": "🔧 Empty Latent Size Picker",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SamplerSelectHelper+",
+      "name": "🔧 Sampler Select Helper",
+      "category": "essentials/sampling",
+      "schema": {
+        "input": {
+          "required": {
+            "euler": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "euler_cfg_pp": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "euler_ancestral": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "euler_ancestral_cfg_pp": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "heun": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "heunpp2": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "exp_heun_2_x0": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "exp_heun_2_x0_sde": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpm_2": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpm_2_ancestral": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "lms": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpm_fast": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpm_adaptive": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_2s_ancestral": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_2s_ancestral_cfg_pp": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_sde": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_sde_gpu": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_2m": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_2m_cfg_pp": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_2m_sde": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_2m_sde_gpu": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_2m_sde_heun": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_2m_sde_heun_gpu": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_3m_sde": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "dpmpp_3m_sde_gpu": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "ddpm": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "lcm": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "ipndm": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "ipndm_v": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "deis": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "cfgpp_ud10_ab": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "res_multistep": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "res_multistep_cfg_pp": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "res_multistep_ancestral": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "res_multistep_ancestral_cfg_pp": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "gradient_estimation": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "gradient_estimation_cfg_pp": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "er_sde": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "seeds_2": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "seeds_3": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "sa_solver": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "sa_solver_pece": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "ddim": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "uni_pc": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "uni_pc_bh2": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "euler",
+            "euler_cfg_pp",
+            "euler_ancestral",
+            "euler_ancestral_cfg_pp",
+            "heun",
+            "heunpp2",
+            "exp_heun_2_x0",
+            "exp_heun_2_x0_sde",
+            "dpm_2",
+            "dpm_2_ancestral",
+            "lms",
+            "dpm_fast",
+            "dpm_adaptive",
+            "dpmpp_2s_ancestral",
+            "dpmpp_2s_ancestral_cfg_pp",
+            "dpmpp_sde",
+            "dpmpp_sde_gpu",
+            "dpmpp_2m",
+            "dpmpp_2m_cfg_pp",
+            "dpmpp_2m_sde",
+            "dpmpp_2m_sde_gpu",
+            "dpmpp_2m_sde_heun",
+            "dpmpp_2m_sde_heun_gpu",
+            "dpmpp_3m_sde",
+            "dpmpp_3m_sde_gpu",
+            "ddpm",
+            "lcm",
+            "ipndm",
+            "ipndm_v",
+            "deis",
+            "cfgpp_ud10_ab",
+            "res_multistep",
+            "res_multistep_cfg_pp",
+            "res_multistep_ancestral",
+            "res_multistep_ancestral_cfg_pp",
+            "gradient_estimation",
+            "gradient_estimation_cfg_pp",
+            "er_sde",
+            "seeds_2",
+            "seeds_3",
+            "sa_solver",
+            "sa_solver_pece",
+            "ddim",
+            "uni_pc",
+            "uni_pc_bh2"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "STRING"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "STRING"
+        ],
+        "name": "SamplerSelectHelper+",
+        "display_name": "🔧 Sampler Select Helper",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/sampling",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SchedulerSelectHelper+",
+      "name": "🔧 Scheduler Select Helper",
+      "category": "essentials/sampling",
+      "schema": {
+        "input": {
+          "required": {
+            "simple": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "sgm_uniform": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "karras": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "exponential": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "ddim_uniform": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "beta": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "normal": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "linear_quadratic": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ],
+            "kl_optimal": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "simple",
+            "sgm_uniform",
+            "karras",
+            "exponential",
+            "ddim_uniform",
+            "beta",
+            "normal",
+            "linear_quadratic",
+            "kl_optimal"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "STRING"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "STRING"
+        ],
+        "name": "SchedulerSelectHelper+",
+        "display_name": "🔧 Scheduler Select Helper",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/sampling",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SimpleComparison+",
+      "name": "🔧 Simple Comparison",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "a": [
+              "*",
+              {
+                "default": 0
+              }
+            ],
+            "b": [
+              "*",
+              {
+                "default": 0
+              }
+            ],
+            "comparison": [
+              [
+                "==",
+                "!=",
+                "<",
+                "<=",
+                ">",
+                ">="
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "a",
+            "b",
+            "comparison"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "BOOLEAN"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "BOOLEAN"
+        ],
+        "name": "SimpleComparison+",
+        "display_name": "🔧 Simple Comparison",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SimpleCondition+",
+      "name": "🔧 Simple Condition",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "evaluate": [
+              "*",
+              {
+                "default": 0
+              }
+            ],
+            "on_true": [
+              "*",
+              {
+                "default": 0
+              }
+            ]
+          },
+          "optional": {
+            "on_false": [
+              "*",
+              {
+                "default": null
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "evaluate",
+            "on_true"
+          ],
+          "optional": [
+            "on_false"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "*"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "result"
+        ],
+        "name": "SimpleCondition+",
+        "display_name": "🔧 Simple Condition",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SimpleMath+",
+      "name": "🔧 Simple Math",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "optional": {
+            "a": [
+              "*",
+              {
+                "default": 0.0
+              }
+            ],
+            "b": [
+              "*",
+              {
+                "default": 0.0
+              }
+            ],
+            "c": [
+              "*",
+              {
+                "default": 0.0
+              }
+            ]
+          },
+          "required": {
+            "value": [
+              "STRING",
+              {
+                "multiline": false,
+                "default": ""
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "optional": [
+            "a",
+            "b",
+            "c"
+          ],
+          "required": [
+            "value"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "INT",
+          "FLOAT"
+        ],
+        "output_is_list": [
+          false,
+          false
+        ],
+        "output_name": [
+          "INT",
+          "FLOAT"
+        ],
+        "name": "SimpleMath+",
+        "display_name": "🔧 Simple Math",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SimpleMathBoolean+",
+      "name": "🔧 Simple Math Boolean",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "value": [
+              "BOOLEAN",
+              {
+                "default": false
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "value"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "BOOLEAN"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "BOOLEAN"
+        ],
+        "name": "SimpleMathBoolean+",
+        "display_name": "🔧 Simple Math Boolean",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SimpleMathCondition+",
+      "name": "🔧 Simple Math Condition",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "optional": {
+            "a": [
+              "*",
+              {
+                "default": 0.0
+              }
+            ],
+            "b": [
+              "*",
+              {
+                "default": 0.0
+              }
+            ],
+            "c": [
+              "*",
+              {
+                "default": 0.0
+              }
+            ]
+          },
+          "required": {
+            "evaluate": [
+              "*",
+              {
+                "default": 0
+              }
+            ],
+            "on_true": [
+              "STRING",
+              {
+                "multiline": false,
+                "default": ""
+              }
+            ],
+            "on_false": [
+              "STRING",
+              {
+                "multiline": false,
+                "default": ""
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "optional": [
+            "a",
+            "b",
+            "c"
+          ],
+          "required": [
+            "evaluate",
+            "on_true",
+            "on_false"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "INT",
+          "FLOAT"
+        ],
+        "output_is_list": [
+          false,
+          false
+        ],
+        "output_name": [
+          "INT",
+          "FLOAT"
+        ],
+        "name": "SimpleMathCondition+",
+        "display_name": "🔧 Simple Math Condition",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SimpleMathDual+",
+      "name": "🔧 Simple Math Dual",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "optional": {
+            "a": [
+              "*",
+              {
+                "default": 0.0
+              }
+            ],
+            "b": [
+              "*",
+              {
+                "default": 0.0
+              }
+            ],
+            "c": [
+              "*",
+              {
+                "default": 0.0
+              }
+            ],
+            "d": [
+              "*",
+              {
+                "default": 0.0
+              }
+            ]
+          },
+          "required": {
+            "value_1": [
+              "STRING",
+              {
+                "multiline": false,
+                "default": ""
+              }
+            ],
+            "value_2": [
+              "STRING",
+              {
+                "multiline": false,
+                "default": ""
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "optional": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "required": [
+            "value_1",
+            "value_2"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "INT",
+          "FLOAT",
+          "INT",
+          "FLOAT"
+        ],
+        "output_is_list": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "output_name": [
+          "int_1",
+          "float_1",
+          "int_2",
+          "float_2"
+        ],
+        "name": "SimpleMathDual+",
+        "display_name": "🔧 Simple Math Dual",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SimpleMathFloat+",
+      "name": "🔧 Simple Math Float",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "value": [
+              "FLOAT",
+              {
+                "default": 0.0,
+                "min": -18446744073709551615,
+                "max": 18446744073709551615,
+                "step": 0.05
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "value"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "FLOAT"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "FLOAT"
+        ],
+        "name": "SimpleMathFloat+",
+        "display_name": "🔧 Simple Math Float",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SimpleMathInt+",
+      "name": "🔧 Simple Math Int",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "value": [
+              "INT",
+              {
+                "default": 0,
+                "min": -18446744073709551615,
+                "max": 18446744073709551615,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "value"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "INT"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "INT"
+        ],
+        "name": "SimpleMathInt+",
+        "display_name": "🔧 Simple Math Int",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SimpleMathPercent+",
+      "name": "🔧 Simple Math Percent",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "value": [
+              "FLOAT",
+              {
+                "default": 0.0,
+                "min": 0,
+                "max": 1,
+                "step": 0.05
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "value"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "FLOAT"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "FLOAT"
+        ],
+        "name": "SimpleMathPercent+",
+        "display_name": "🔧 Simple Math Percent",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SimpleMathSlider+",
+      "name": "🔧 Simple Math Slider",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "value": [
+              "FLOAT",
+              {
+                "display": "slider",
+                "default": 0.5,
+                "min": 0.0,
+                "max": 1.0,
+                "step": 0.001
+              }
+            ],
+            "min": [
+              "FLOAT",
+              {
+                "default": 0.0,
+                "min": -18446744073709551615,
+                "max": 18446744073709551615,
+                "step": 0.001
+              }
+            ],
+            "max": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": -18446744073709551615,
+                "max": 18446744073709551615,
+                "step": 0.001
+              }
+            ],
+            "rounding": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 10,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "value",
+            "min",
+            "max",
+            "rounding"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "FLOAT",
+          "INT"
+        ],
+        "output_is_list": [
+          false,
+          false
+        ],
+        "output_name": [
+          "FLOAT",
+          "INT"
+        ],
+        "name": "SimpleMathSlider+",
+        "display_name": "🔧 Simple Math Slider",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "SimpleMathSliderLowRes+",
+      "name": "🔧 Simple Math Slider low-res",
+      "category": "essentials/utilities",
+      "schema": {
+        "input": {
+          "required": {
+            "value": [
+              "INT",
+              {
+                "display": "slider",
+                "default": 5,
+                "min": 0,
+                "max": 10,
+                "step": 1
+              }
+            ],
+            "min": [
+              "FLOAT",
+              {
+                "default": 0.0,
+                "min": -18446744073709551615,
+                "max": 18446744073709551615,
+                "step": 0.001
+              }
+            ],
+            "max": [
+              "FLOAT",
+              {
+                "default": 1.0,
+                "min": -18446744073709551615,
+                "max": 18446744073709551615,
+                "step": 0.001
+              }
+            ],
+            "rounding": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "max": 10,
+                "step": 1
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "value",
+            "min",
+            "max",
+            "rounding"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "FLOAT",
+          "INT"
+        ],
+        "output_is_list": [
+          false,
+          false
+        ],
+        "output_name": [
+          "FLOAT",
+          "INT"
+        ],
+        "name": "SimpleMathSliderLowRes+",
+        "display_name": "🔧 Simple Math Slider low-res",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/utilities",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "TextEncodeForSamplerParams+",
+      "name": "🔧Text Encode for Sampler Params",
+      "category": "essentials/sampling",
+      "schema": {
+        "input": {
+          "required": {
+            "text": [
+              "STRING",
+              {
+                "multiline": true,
+                "dynamicPrompts": true,
+                "default": "Separate prompts with at least three dashes\n---\nLike so"
+              }
+            ],
+            "clip": [
+              "CLIP"
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "text",
+            "clip"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "CONDITIONING"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "CONDITIONING"
+        ],
+        "name": "TextEncodeForSamplerParams+",
+        "display_name": "🔧Text Encode for Sampler Params",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/sampling",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "TransitionMask+",
+      "name": "🔧 Transition Mask",
+      "category": "essentials/mask",
+      "schema": {
+        "input": {
+          "required": {
+            "width": [
+              "INT",
+              {
+                "default": 512,
+                "min": 1,
+                "max": 16384,
+                "step": 1
+              }
+            ],
+            "height": [
+              "INT",
+              {
+                "default": 512,
+                "min": 1,
+                "max": 16384,
+                "step": 1
+              }
+            ],
+            "frames": [
+              "INT",
+              {
+                "default": 16,
+                "min": 1,
+                "max": 9999,
+                "step": 1
+              }
+            ],
+            "start_frame": [
+              "INT",
+              {
+                "default": 0,
+                "min": 0,
+                "step": 1
+              }
+            ],
+            "end_frame": [
+              "INT",
+              {
+                "default": 9999,
+                "min": 0,
+                "step": 1
+              }
+            ],
+            "transition_type": [
+              [
+                "horizontal slide",
+                "vertical slide",
+                "horizontal bar",
+                "vertical bar",
+                "center box",
+                "horizontal door",
+                "vertical door",
+                "circle",
+                "fade"
+              ]
+            ],
+            "timing_function": [
+              [
+                "linear",
+                "in",
+                "out",
+                "in-out"
+              ]
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "width",
+            "height",
+            "frames",
+            "start_frame",
+            "end_frame",
+            "transition_type",
+            "timing_function"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "MASK"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "MASK"
+        ],
+        "name": "TransitionMask+",
+        "display_name": "🔧 Transition Mask",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/mask",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    },
+    {
+      "id": "TransparentBGSession+",
+      "name": "🔧 InSPyReNet TransparentBG",
+      "category": "essentials/image manipulation",
+      "schema": {
+        "input": {
+          "required": {
+            "mode": [
+              [
+                "base",
+                "fast",
+                "base-nightly"
+              ]
+            ],
+            "use_jit": [
+              "BOOLEAN",
+              {
+                "default": true
+              }
+            ]
+          }
+        },
+        "input_order": {
+          "required": [
+            "mode",
+            "use_jit"
+          ]
+        },
+        "is_input_list": false,
+        "output": [
+          "REMBG_SESSION"
+        ],
+        "output_is_list": [
+          false
+        ],
+        "output_name": [
+          "REMBG_SESSION"
+        ],
+        "name": "TransparentBGSession+",
+        "display_name": "🔧 InSPyReNet TransparentBG",
+        "description": "",
+        "python_module": "custom_nodes.comfyui-essentials-offline",
+        "category": "essentials/image manipulation",
+        "output_node": false,
+        "has_intermediate_output": false,
+        "search_aliases": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-essentials-offline"
+description = "Offline-ready, memory-guarded rewrite of ComfyUI_essentials with zero runtime network fetches and built-in pure-NumPy/PyTorch fallbacks for optional dependencies."
+version = "1.1.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-essentials-offline"
+Upstream = "https://github.com/cubiq/ComfyUI_essentials"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI Essentials (Offline)"
+Icon = ""
