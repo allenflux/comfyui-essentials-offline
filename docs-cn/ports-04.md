@@ -1,4 +1,4 @@
-# ComfyUI\_essentials · 接线图册
+# Essentials · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-03.md)　·　[下一页](ports-05.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `ImageHistogramMatch+`　·　菜单 `essentials/image processing`
 
-```mermaid
-flowchart LR
-    N["Image Histogram Match"]
-    A["image · IMAGE<br/>reference · IMAGE<br/>method · COMBO<br/>factor · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Histogram Match · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,15 +38,7 @@ flowchart LR
 
 工作流标识 `ImagePosterize+`　·　菜单 `essentials/image processing`
 
-```mermaid
-flowchart LR
-    N["Image Posterize"]
-    A["image · IMAGE<br/>threshold · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Posterize · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +52,7 @@ flowchart LR
 
 工作流标识 `ImageSmartSharpen+`　·　菜单 `essentials/image processing`
 
-```mermaid
-flowchart LR
-    N["Image Smart Sharpen"]
-    A["image · IMAGE<br/>noise_radius · INT<br/>preserve_edges · FLOAT<br/>sharpen · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Smart Sharpen · 接线图](art/node-033.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -93,15 +69,7 @@ flowchart LR
 
 工作流标识 `PixelOEPixelize+`　·　菜单 `essentials/image processing`
 
-```mermaid
-flowchart LR
-    N["Pixelize"]
-    A["image · IMAGE<br/>downscale_mode · COMBO<br/>target_size · INT<br/>patch_size · INT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Pixelize · 接线图](art/node-034.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -120,15 +88,7 @@ flowchart LR
 
 工作流标识 `GetImageSize+`　·　菜单 `essentials/image utils`
 
-```mermaid
-flowchart LR
-    N["Get Image Size"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["width · INT<br/>height · INT<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Get Image Size · 接线图](art/node-035.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -143,17 +103,7 @@ flowchart LR
 
 工作流标识 `ImagePreviewFromLatent+`　·　菜单 `essentials/image utils`
 
-```mermaid
-flowchart LR
-    N["Image Preview From Latent"]
-    A["latent · LATENT<br/>vae · VAE<br/>tile_size · INT"] -->|必填| N
-    B["image · COMBO"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>MASK<br/>width · INT<br/>height · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Preview From Latent · 接线图](art/node-036.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -174,15 +124,7 @@ flowchart LR
 
 工作流标识 `ImageRemoveAlpha+`　·　菜单 `essentials/image utils`
 
-```mermaid
-flowchart LR
-    N["Image Remove Alpha"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Remove Alpha · 接线图](art/node-037.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -195,15 +137,7 @@ flowchart LR
 
 工作流标识 `ImageToDevice+`　·　菜单 `essentials/image utils`
 
-```mermaid
-flowchart LR
-    N["Image To Device"]
-    A["image · IMAGE<br/>device · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image To Device · 接线图](art/node-038.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -217,17 +151,7 @@ flowchart LR
 
 工作流标识 `NoiseFromImage+`　·　菜单 `essentials/image utils`
 
-```mermaid
-flowchart LR
-    N["Noise From Image"]
-    A["image · IMAGE<br/>noise_strenght · FLOAT<br/>noise_size · FLOAT<br/>color_noise · FLOAT<br/>另有 6 项"] -->|必填| N
-    B["noise_mask · IMAGE"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Noise From Image · 接线图](art/node-039.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -250,15 +174,7 @@ flowchart LR
 
 工作流标识 `MaskBlur+`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Mask Blur"]
-    A["mask · MASK<br/>amount · INT<br/>device · COMBO"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask Blur · 接线图](art/node-040.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

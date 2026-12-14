@@ -1,4 +1,4 @@
-# ComfyUI\_essentials · 接线图册
+# Essentials · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-06.md)　·　[下一页](ports-08.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `PlotParameters+`　·　菜单 `essentials/sampling`
 
-```mermaid
-flowchart LR
-    N["Plot Sampler Parameters"]
-    A["images · IMAGE<br/>params · SAMPLER_PARAMS<br/>order_by · COMBO<br/>cols_value · COMBO<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Plot Sampler Parameters · 接线图](art/node-061.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,15 +40,7 @@ flowchart LR
 
 工作流标识 `SamplerSelectHelper+`　·　菜单 `essentials/sampling`
 
-```mermaid
-flowchart LR
-    N["Sampler Select Helper"]
-    A["euler · BOOLEAN<br/>euler_cfg_pp · BOOLEAN<br/>euler_ancestral · BOOLEAN<br/>euler_ancestral_cfg_pp · BOOLEAN<br/>另有 41 项"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Sampler Select Helper · 接线图](art/node-062.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -113,15 +97,7 @@ flowchart LR
 
 工作流标识 `SchedulerSelectHelper+`　·　菜单 `essentials/sampling`
 
-```mermaid
-flowchart LR
-    N["Scheduler Select Helper"]
-    A["simple · BOOLEAN<br/>sgm_uniform · BOOLEAN<br/>karras · BOOLEAN<br/>exponential · BOOLEAN<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Scheduler Select Helper · 接线图](art/node-063.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -142,15 +118,7 @@ flowchart LR
 
 工作流标识 `TextEncodeForSamplerParams+`　·　菜单 `essentials/sampling`
 
-```mermaid
-flowchart LR
-    N["Text Encode for Sampler Params"]
-    A["text · STRING<br/>clip · CLIP"] -->|必填| N
-    N -->|输出| Z["CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧Text Encode for Sampler Params · 接线图](art/node-064.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -164,15 +132,7 @@ flowchart LR
 
 工作流标识 `ApplyCLIPSeg+`　·　菜单 `essentials/segmentation`
 
-```mermaid
-flowchart LR
-    N["Apply CLIPSeg"]
-    A["clip_seg · CLIP_SEG<br/>image · IMAGE<br/>prompt · STRING<br/>threshold · FLOAT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Apply CLIPSeg · 接线图](art/node-065.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -191,13 +151,7 @@ flowchart LR
 
 工作流标识 `LoadCLIPSegModels+`　·　菜单 `essentials/segmentation`
 
-```mermaid
-flowchart LR
-    N["Load CLIPSeg Models"]
-    N -->|输出| Z["CLIP_SEG"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Load CLIPSeg Models · 接线图](art/node-066.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -209,17 +163,7 @@ flowchart LR
 
 工作流标识 `DrawText+`　·　菜单 `essentials/text`
 
-```mermaid
-flowchart LR
-    N["Draw Text"]
-    A["text · STRING<br/>font · COMBO<br/>size · INT<br/>color · STRING<br/>另有 9 项"] -->|必填| N
-    B["img_composite · IMAGE"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Draw Text · 接线图](art/node-067.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -246,15 +190,7 @@ flowchart LR
 
 工作流标识 `BatchCount+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Batch Count"]
-    A["batch · *"] -->|必填| N
-    N -->|输出| Z["INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Batch Count · 接线图](art/node-068.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -267,17 +203,7 @@ flowchart LR
 
 工作流标识 `ConsoleDebug+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Console Debug"]
-    A["value · *"] -->|必填| N
-    B["prefix · STRING"] -->|可选| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Console Debug · 接线图](art/node-069.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -292,15 +218,7 @@ flowchart LR
 
 工作流标识 `DebugTensorShape+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Debug Tensor Shape"]
-    A["tensor · *"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Debug Tensor Shape · 接线图](art/node-070.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

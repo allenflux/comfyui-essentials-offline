@@ -1,4 +1,4 @@
-# ComfyUI\_essentials · 接线图册
+# Essentials · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `ImageFromBatch+`　·　菜单 `essentials/image batch`
 
-```mermaid
-flowchart LR
-    N["Image From Batch"]
-    A["image · IMAGE<br/>start · INT<br/>length · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image From Batch · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `ImageListToBatch+`　·　菜单 `essentials/image batch`
 
-```mermaid
-flowchart LR
-    N["Image List To Batch"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image List To Batch · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,17 +49,7 @@ flowchart LR
 
 工作流标识 `ImageBatchMultiple+`　·　菜单 `essentials/image batch`
 
-```mermaid
-flowchart LR
-    N["Images Batch Multiple"]
-    A["image_1 · IMAGE<br/>method · COMBO"] -->|必填| N
-    B["image_2 · IMAGE<br/>image_3 · IMAGE<br/>image_4 · IMAGE<br/>image_5 · IMAGE"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Images Batch Multiple · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -93,17 +67,7 @@ flowchart LR
 
 工作流标识 `ImageComposite+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["Image Composite"]
-    A["destination · IMAGE<br/>source · IMAGE<br/>x · INT<br/>y · INT<br/>另有 2 项"] -->|必填| N
-    B["mask · MASK"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Composite · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -122,15 +86,7 @@ flowchart LR
 
 工作流标识 `ImageCompositeFromMaskBatch+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["Image Composite From Mask Batch"]
-    A["image_from · IMAGE<br/>image_to · IMAGE<br/>mask · MASK"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Composite From Mask Batch · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -145,15 +101,7 @@ flowchart LR
 
 工作流标识 `ImageCrop+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["Image Crop"]
-    A["image · IMAGE<br/>width · INT<br/>height · INT<br/>position · COMBO<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>x · INT<br/>y · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Crop · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -173,15 +121,7 @@ flowchart LR
 
 工作流标识 `ImageFlip+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["Image Flip"]
-    A["image · IMAGE<br/>axis · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Flip · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -195,15 +135,7 @@ flowchart LR
 
 工作流标识 `ImageRandomTransform+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["Image Random Transform"]
-    A["image · IMAGE<br/>seed · INT<br/>repeat · INT<br/>variation · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Random Transform · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -219,15 +151,7 @@ flowchart LR
 
 工作流标识 `ImageRemoveBackground+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["Image Remove Background"]
-    A["rembg_session · REMBG_SESSION<br/>image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Remove Background · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -242,15 +166,7 @@ flowchart LR
 
 工作流标识 `ImageResize+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["Image Resize"]
-    A["image · IMAGE<br/>width · INT<br/>height · INT<br/>interpolation · COMBO<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>width · INT<br/>height · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Resize · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

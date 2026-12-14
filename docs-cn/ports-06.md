@@ -1,4 +1,4 @@
-# ComfyUI\_essentials · 接线图册
+# Essentials · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-05.md)　·　[下一页](ports-07.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `MaskBatch+`　·　菜单 `essentials/mask batch`
 
-```mermaid
-flowchart LR
-    N["Mask Batch"]
-    A["mask1 · MASK<br/>mask2 · MASK"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask Batch · 接线图](art/node-051.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `MaskExpandBatch+`　·　菜单 `essentials/mask batch`
 
-```mermaid
-flowchart LR
-    N["Mask Expand Batch"]
-    A["mask · MASK<br/>size · INT<br/>method · COMBO"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask Expand Batch · 接线图](art/node-052.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,15 +50,7 @@ flowchart LR
 
 工作流标识 `MaskFromBatch+`　·　菜单 `essentials/mask batch`
 
-```mermaid
-flowchart LR
-    N["Mask From Batch"]
-    A["mask · MASK<br/>start · INT<br/>length · INT"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask From Batch · 接线图](art/node-053.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -89,17 +65,7 @@ flowchart LR
 
 工作流标识 `FluxSamplerParams+`　·　菜单 `essentials/sampling`
 
-```mermaid
-flowchart LR
-    N["Flux Sampler Parameters"]
-    A["model · MODEL<br/>conditioning · CONDITIONING<br/>latent_image · LATENT<br/>seed · STRING<br/>另有 7 项"] -->|必填| N
-    B["loras · LORA_PARAMS"] -->|可选| N
-    N -->|输出| Z["latent · LATENT<br/>params · SAMPLER_PARAMS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Flux Sampler Parameters · 接线图](art/node-054.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -124,15 +90,7 @@ flowchart LR
 
 工作流标识 `GuidanceTimestepping+`　·　菜单 `essentials/sampling`
 
-```mermaid
-flowchart LR
-    N["Guidance Timestep (experimental)"]
-    A["model · MODEL<br/>value · FLOAT<br/>start_at · FLOAT<br/>end_at · FLOAT"] -->|必填| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Guidance Timestep (experimental) · 接线图](art/node-055.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -148,17 +106,7 @@ flowchart LR
 
 工作流标识 `InjectLatentNoise+`　·　菜单 `essentials/sampling`
 
-```mermaid
-flowchart LR
-    N["Inject Latent Noise"]
-    A["latent · LATENT<br/>noise_seed · INT<br/>noise_strength · FLOAT<br/>normalize · COMBO"] -->|必填| N
-    B["mask · MASK"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Inject Latent Noise · 接线图](art/node-056.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -175,15 +123,7 @@ flowchart LR
 
 工作流标识 `KSamplerVariationsStochastic+`　·　菜单 `essentials/sampling`
 
-```mermaid
-flowchart LR
-    N["KSampler Stochastic Variations"]
-    A["model · MODEL<br/>latent_image · LATENT<br/>noise_seed · INT<br/>steps · INT<br/>另有 8 项"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 KSampler Stochastic Variations · 接线图](art/node-057.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -207,15 +147,7 @@ flowchart LR
 
 工作流标识 `KSamplerVariationsWithNoise+`　·　菜单 `essentials/sampling`
 
-```mermaid
-flowchart LR
-    N["KSampler Variations with Noise Injection"]
-    A["model · MODEL<br/>latent_image · LATENT<br/>main_seed · INT seed<br/>steps · INT<br/>另有 8 项"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 KSampler Variations with Noise Injection · 接线图](art/node-058.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -239,15 +171,7 @@ flowchart LR
 
 工作流标识 `LorasForFluxParams+`　·　菜单 `essentials/sampling`
 
-```mermaid
-flowchart LR
-    N["LoRA for Flux Parameters"]
-    A["lora_1 · COMBO<br/>strength_model_1 · STRING"] -->|必填| N
-    N -->|输出| Z["LORA_PARAMS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 LoRA for Flux Parameters · 接线图](art/node-059.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -261,15 +185,7 @@ flowchart LR
 
 工作流标识 `ModelSamplingSD3Advanced+`　·　菜单 `essentials/sampling`
 
-```mermaid
-flowchart LR
-    N["Model Sampling SD3 Advanced"]
-    A["model · MODEL<br/>shift · FLOAT<br/>cut_off · FLOAT<br/>shift_multiplier · FLOAT"] -->|必填| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Model Sampling SD3 Advanced · 接线图](art/node-060.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

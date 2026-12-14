@@ -1,4 +1,4 @@
-# ComfyUI\_essentials · 接线图册
+# Essentials · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-08.md)
 
@@ -16,15 +16,7 @@
 
 工作流标识 `SimpleMathFloat+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Simple Math Float"]
-    A["value · FLOAT"] -->|必填| N
-    N -->|输出| Z["FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Simple Math Float · 接线图](art/node-081.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -37,15 +29,7 @@ flowchart LR
 
 工作流标识 `SimpleMathInt+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Simple Math Int"]
-    A["value · INT"] -->|必填| N
-    N -->|输出| Z["INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Simple Math Int · 接线图](art/node-082.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -58,15 +42,7 @@ flowchart LR
 
 工作流标识 `SimpleMathPercent+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Simple Math Percent"]
-    A["value · FLOAT"] -->|必填| N
-    N -->|输出| Z["FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Simple Math Percent · 接线图](art/node-083.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -79,15 +55,7 @@ flowchart LR
 
 工作流标识 `SimpleMathSlider+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Simple Math Slider"]
-    A["value · FLOAT<br/>min · FLOAT<br/>max · FLOAT<br/>rounding · INT"] -->|必填| N
-    N -->|输出| Z["FLOAT<br/>INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Simple Math Slider · 接线图](art/node-084.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -104,15 +72,7 @@ flowchart LR
 
 工作流标识 `SimpleMathSliderLowRes+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Simple Math Slider low-res"]
-    A["value · INT<br/>min · FLOAT<br/>max · FLOAT<br/>rounding · INT"] -->|必填| N
-    N -->|输出| Z["FLOAT<br/>INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Simple Math Slider low-res · 接线图](art/node-085.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

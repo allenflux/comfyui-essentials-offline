@@ -1,4 +1,4 @@
-# ComfyUI\_essentials · 接线图册
+# Essentials · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-07.md)　·　[下一页](ports-09.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `DisplayAny`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Display Any"]
-    A["input · *<br/>mode · COMBO"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Display Any · 接线图](art/node-071.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,15 +37,7 @@ flowchart LR
 
 工作流标识 `SDXLEmptyLatentSizePicker+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Empty Latent Size Picker"]
-    A["resolution · COMBO<br/>batch_size · INT<br/>width_override · INT<br/>height_override · INT"] -->|必填| N
-    N -->|输出| Z["LATENT<br/>width · INT<br/>height · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Empty Latent Size Picker · 接线图](art/node-072.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -71,15 +55,7 @@ flowchart LR
 
 工作流标识 `ModelCompile+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Model Compile"]
-    A["model · MODEL<br/>fullgraph · BOOLEAN<br/>dynamic · BOOLEAN<br/>mode · COMBO"] -->|必填| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Model Compile · 接线图](art/node-073.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -95,15 +71,7 @@ flowchart LR
 
 工作流标识 `RemoveLatentMask+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Remove Latent Mask"]
-    A["samples · LATENT"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Remove Latent Mask · 接线图](art/node-074.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,15 +84,7 @@ flowchart LR
 
 工作流标识 `SimpleComparison+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Simple Comparison"]
-    A["a · *<br/>b · *<br/>comparison · COMBO"] -->|必填| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Simple Comparison · 接线图](art/node-075.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -139,17 +99,7 @@ flowchart LR
 
 工作流标识 `SimpleCondition+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Simple Condition"]
-    A["evaluate · *<br/>on_true · *"] -->|必填| N
-    B["on_false · *"] -->|可选| N
-    N -->|输出| Z["result · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Simple Condition · 接线图](art/node-076.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -164,17 +114,7 @@ flowchart LR
 
 工作流标识 `SimpleMath+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Simple Math"]
-    A["value · STRING"] -->|必填| N
-    B["a · *<br/>b · *<br/>c · *"] -->|可选| N
-    N -->|输出| Z["INT<br/>FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Simple Math · 接线图](art/node-077.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -191,15 +131,7 @@ flowchart LR
 
 工作流标识 `SimpleMathBoolean+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Simple Math Boolean"]
-    A["value · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Simple Math Boolean · 接线图](art/node-078.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -212,17 +144,7 @@ flowchart LR
 
 工作流标识 `SimpleMathCondition+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Simple Math Condition"]
-    A["evaluate · *<br/>on_true · STRING<br/>on_false · STRING"] -->|必填| N
-    B["a · *<br/>b · *<br/>c · *"] -->|可选| N
-    N -->|输出| Z["INT<br/>FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Simple Math Condition · 接线图](art/node-079.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -241,17 +163,7 @@ flowchart LR
 
 工作流标识 `SimpleMathDual+`　·　菜单 `essentials/utilities`
 
-```mermaid
-flowchart LR
-    N["Simple Math Dual"]
-    A["value_1 · STRING<br/>value_2 · STRING"] -->|必填| N
-    B["a · *<br/>b · *<br/>c · *<br/>d · *"] -->|可选| N
-    N -->|输出| Z["int_1 · INT<br/>float_1 · FLOAT<br/>int_2 · INT<br/>float_2 · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Simple Math Dual · 接线图](art/node-080.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

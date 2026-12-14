@@ -1,4 +1,4 @@
-# ComfyUI\_essentials · 接线图册
+# Essentials · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `ConditioningCombineMultiple+`　·　菜单 `essentials/conditioning`
 
-```mermaid
-flowchart LR
-    N["Cond Combine Multiple"]
-    A["conditioning_1 · CONDITIONING<br/>conditioning_2 · CONDITIONING"] -->|必填| N
-    B["conditioning_3 · CONDITIONING<br/>conditioning_4 · CONDITIONING<br/>conditioning_5 · CONDITIONING"] -->|可选| N
-    N -->|输出| Z["CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Cond Combine Multiple · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,15 +38,7 @@ flowchart LR
 
 工作流标识 `FluxAttentionSeeker+`　·　菜单 `essentials/conditioning`
 
-```mermaid
-flowchart LR
-    N["Flux Attention Seeker"]
-    A["clip · CLIP<br/>apply_to_query · BOOLEAN<br/>apply_to_key · BOOLEAN<br/>apply_to_value · BOOLEAN<br/>另有 37 项"] -->|必填| N
-    N -->|输出| Z["CLIP"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Flux Attention Seeker · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -109,15 +91,7 @@ flowchart LR
 
 工作流标识 `FluxBlocksBuster+`　·　菜单 `essentials/conditioning`
 
-```mermaid
-flowchart LR
-    N["Flux Model Blocks Buster"]
-    A["model · MODEL<br/>blocks · STRING"] -->|必填| N
-    N -->|输出| Z["MODEL<br/>patched_blocks · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Flux Model Blocks Buster · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -132,15 +106,7 @@ flowchart LR
 
 工作流标识 `SD3AttentionSeekerLG+`　·　菜单 `essentials/conditioning`
 
-```mermaid
-flowchart LR
-    N["SD3 Attention Seeker L/G"]
-    A["clip · CLIP<br/>apply_to_query · BOOLEAN<br/>apply_to_key · BOOLEAN<br/>apply_to_value · BOOLEAN<br/>另有 45 项"] -->|必填| N
-    N -->|输出| Z["CLIP"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 SD3 Attention Seeker L/G · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -201,15 +167,7 @@ flowchart LR
 
 工作流标识 `SD3AttentionSeekerT5+`　·　菜单 `essentials/conditioning`
 
-```mermaid
-flowchart LR
-    N["SD3 Attention Seeker T5"]
-    A["clip · CLIP<br/>apply_to_query · BOOLEAN<br/>apply_to_key · BOOLEAN<br/>apply_to_value · BOOLEAN<br/>另有 25 项"] -->|必填| N
-    N -->|输出| Z["CLIP"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 SD3 Attention Seeker T5 · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -250,15 +208,7 @@ flowchart LR
 
 工作流标识 `SD3NegativeConditioning+`　·　菜单 `essentials/conditioning`
 
-```mermaid
-flowchart LR
-    N["SD3 Negative Conditioning"]
-    A["conditioning · CONDITIONING<br/>end · FLOAT"] -->|必填| N
-    N -->|输出| Z["CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 SD3 Negative Conditioning · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -272,15 +222,7 @@ flowchart LR
 
 工作流标识 `CLIPTextEncodeSDXL+`　·　菜单 `essentials/conditioning`
 
-```mermaid
-flowchart LR
-    N["SDXL CLIPTextEncode"]
-    A["width · INT<br/>height · INT<br/>size_cond_factor · INT<br/>text · STRING<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 SDXL CLIPTextEncode · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -297,15 +239,7 @@ flowchart LR
 
 工作流标识 `ImageEnhanceDifference+`　·　菜单 `essentials/image analysis`
 
-```mermaid
-flowchart LR
-    N["Image Enhance Difference"]
-    A["image1 · IMAGE<br/>image2 · IMAGE<br/>exponent · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Enhance Difference · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -320,15 +254,7 @@ flowchart LR
 
 工作流标识 `ImageBatchToList+`　·　菜单 `essentials/image batch`
 
-```mermaid
-flowchart LR
-    N["Image Batch To List"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Batch To List · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -341,15 +267,7 @@ flowchart LR
 
 工作流标识 `ImageExpandBatch+`　·　菜单 `essentials/image batch`
 
-```mermaid
-flowchart LR
-    N["Image Expand Batch"]
-    A["image · IMAGE<br/>size · INT<br/>method · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Expand Batch · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

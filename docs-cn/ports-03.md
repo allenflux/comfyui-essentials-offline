@@ -1,4 +1,4 @@
-# ComfyUI\_essentials · 接线图册
+# Essentials · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)　·　[下一页](ports-04.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `ImageSeamCarving+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["Image Seam Carving"]
-    A["image · IMAGE<br/>width · INT<br/>height · INT<br/>energy · COMBO<br/>另有 1 项"] -->|必填| N
-    B["keep_mask · MASK<br/>drop_mask · MASK"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Seam Carving · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -50,15 +40,7 @@ flowchart LR
 
 工作流标识 `ImageTile+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["Image Tile"]
-    A["image · IMAGE<br/>rows · INT<br/>cols · INT<br/>overlap · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>tile_width · INT<br/>tile_height · INT<br/>overlap_x · INT<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Tile · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -80,15 +62,7 @@ flowchart LR
 
 工作流标识 `ImageUntile+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["Image Untile"]
-    A["tiles · IMAGE<br/>overlap_x · INT<br/>overlap_y · INT<br/>rows · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Untile · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -105,15 +79,7 @@ flowchart LR
 
 工作流标识 `TransparentBGSession+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["InSPyReNet TransparentBG"]
-    A["mode · COMBO<br/>use_jit · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["REMBG_SESSION"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 InSPyReNet TransparentBG · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -127,15 +93,7 @@ flowchart LR
 
 工作流标识 `RemBGSession+`　·　菜单 `essentials/image manipulation`
 
-```mermaid
-flowchart LR
-    N["RemBG Session"]
-    A["model · COMBO<br/>providers · COMBO"] -->|必填| N
-    N -->|输出| Z["REMBG_SESSION"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 RemBG Session · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -149,15 +107,7 @@ flowchart LR
 
 工作流标识 `ImageApplyLUT+`　·　菜单 `essentials/image processing`
 
-```mermaid
-flowchart LR
-    N["Image Apply LUT"]
-    A["image · IMAGE<br/>lut_file · COMBO<br/>gamma_correction · BOOLEAN<br/>clip_values · BOOLEAN<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Apply LUT · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -174,17 +124,7 @@ flowchart LR
 
 工作流标识 `ImageColorMatch+`　·　菜单 `essentials/image processing`
 
-```mermaid
-flowchart LR
-    N["Image Color Match"]
-    A["image · IMAGE<br/>reference · IMAGE<br/>color_space · COMBO<br/>factor · FLOAT<br/>另有 2 项"] -->|必填| N
-    B["reference_mask · MASK"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Color Match · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -203,17 +143,7 @@ flowchart LR
 
 工作流标识 `ImageColorMatchAdobe+`　·　菜单 `essentials/image processing`
 
-```mermaid
-flowchart LR
-    N["Image Color Match Adobe"]
-    A["image · IMAGE<br/>reference · IMAGE<br/>color_space · COMBO<br/>luminance_factor · FLOAT<br/>另有 4 项"] -->|必填| N
-    B["reference_mask · MASK"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Color Match Adobe · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -234,15 +164,7 @@ flowchart LR
 
 工作流标识 `ImageCASharpening+`　·　菜单 `essentials/image processing`
 
-```mermaid
-flowchart LR
-    N["Image Contrast Adaptive Sharpening"]
-    A["image · IMAGE<br/>amount · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Contrast Adaptive Sharpening · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -256,15 +178,7 @@ flowchart LR
 
 工作流标识 `ImageDesaturate+`　·　菜单 `essentials/image processing`
 
-```mermaid
-flowchart LR
-    N["Image Desaturate"]
-    A["image · IMAGE<br/>factor · FLOAT<br/>method · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Image Desaturate · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

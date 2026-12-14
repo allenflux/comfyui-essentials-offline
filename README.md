@@ -1,25 +1,20 @@
-# ComfyUI essentials
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Essentials · 按参考图统一一批图像的色调"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/022-image-flip.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
 
 为图像批处理、颜色匹配、文字绘制和采样条件调整提供常用工具。合成多张图前，可先检查尺寸与张量形状，再统一色调并整理批次。
 
-[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/022-image-flip.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["准备原图与参考图"] --> B["检查图像尺寸"] --> C["按参考图匹配色调"] --> D["预览调色结果"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![准备原图与参考图 → 检查图像尺寸 → 按参考图匹配色调 → 预览调色结果](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.1.2**　·　**85** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-essentials-offline@1.1.2 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-essentials-offline@1.1.2 --mode local --no-deps --exi
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -120,6 +115,10 @@ comfy node install comfyui-essentials-offline@1.1.2 --mode local --no-deps --exi
 | [🔧 Simple Math Percent](docs-cn/ports-09.md#node-83) | `SimpleMathPercent+` | 1 / 0 | `FLOAT` |
 | [🔧 Simple Math Slider](docs-cn/ports-09.md#node-84) | `SimpleMathSlider+` | 4 / 0 | `FLOAT` · `INT` |
 | [🔧 Simple Math Slider low-res](docs-cn/ports-09.md#node-85) | `SimpleMathSliderLowRes+` | 4 / 0 | `FLOAT` · `INT` |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 

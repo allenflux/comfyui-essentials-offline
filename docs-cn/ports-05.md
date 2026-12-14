@@ -1,4 +1,4 @@
-# ComfyUI\_essentials · 接线图册
+# Essentials · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-04.md)　·　[下一页](ports-06.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `MaskBoundingBox+`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Mask Bounding Box"]
-    A["mask · MASK<br/>padding · INT<br/>blur · INT"] -->|必填| N
-    B["image_optional · IMAGE"] -->|可选| N
-    N -->|输出| Z["MASK<br/>IMAGE<br/>x · INT<br/>y · INT<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask Bounding Box · 接线图](art/node-041.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -52,15 +42,7 @@ flowchart LR
 
 工作流标识 `MaskFix+`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Mask Fix"]
-    A["mask · MASK<br/>erode_dilate · INT<br/>fill_holes · INT<br/>remove_isolated_pixels · INT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask Fix · 接线图](art/node-042.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -78,15 +60,7 @@ flowchart LR
 
 工作流标识 `MaskFlip+`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Mask Flip"]
-    A["mask · MASK<br/>axis · COMBO"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask Flip · 接线图](art/node-043.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -100,15 +74,7 @@ flowchart LR
 
 工作流标识 `MaskFromColor+`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Mask From Color"]
-    A["image · IMAGE<br/>red · INT<br/>green · INT<br/>blue · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask From Color · 接线图](art/node-044.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -125,17 +91,7 @@ flowchart LR
 
 工作流标识 `MaskFromList+`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Mask From List"]
-    A["width · INT<br/>height · INT"] -->|必填| N
-    B["values · *<br/>str_values · STRING"] -->|可选| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask From List · 接线图](art/node-045.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -151,15 +107,7 @@ flowchart LR
 
 工作流标识 `MaskFromRGBCMYBW+`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Mask From RGB/CMY/BW"]
-    A["image · IMAGE<br/>threshold_r · FLOAT<br/>threshold_g · FLOAT<br/>threshold_b · FLOAT"] -->|必填| N
-    N -->|输出| Z["red · MASK<br/>green · MASK<br/>blue · MASK<br/>cyan · MASK<br/>另有 4 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask From RGB/CMY/BW · 接线图](art/node-046.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -182,15 +130,7 @@ flowchart LR
 
 工作流标识 `MaskFromSegmentation+`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Mask From Segmentation"]
-    A["image · IMAGE<br/>segments · INT<br/>remove_isolated_pixels · INT<br/>remove_small_masks · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask From Segmentation · 接线图](art/node-047.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -207,15 +147,7 @@ flowchart LR
 
 工作流标识 `MaskPreview+`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Mask Preview"]
-    A["mask · MASK"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask Preview · 接线图](art/node-048.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -230,15 +162,7 @@ flowchart LR
 
 工作流标识 `MaskSmooth+`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Mask Smooth"]
-    A["mask · MASK<br/>amount · INT"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Mask Smooth · 接线图](art/node-049.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -252,15 +176,7 @@ flowchart LR
 
 工作流标识 `TransitionMask+`　·　菜单 `essentials/mask`
 
-```mermaid
-flowchart LR
-    N["Transition Mask"]
-    A["width · INT<br/>height · INT<br/>frames · INT<br/>start_frame · INT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔧 Transition Mask · 接线图](art/node-050.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
